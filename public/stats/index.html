@@ -19,7 +19,7 @@
                         ? defaultScheme
                         : systemScheme;
         })();
-    </script><link rel="stylesheet" href="/scss/custom.min.27be94accab57b0af4c2ee8ce626e5c3d0cfb228e0f33f97d3108a3dc7b50c40.css" integrity="sha256-J76UrMq1ewr0wu6M5iblw9DPsijg8z&#43;X0xCKPce1DEA="><link rel="stylesheet" href="/css/custom.css">
+    </script><link rel="stylesheet" href="/scss/custom.min.9a12911bef7d770d7bce873b6dfb1cca33c58a4aab89df2a0d08862906621d3d.css" integrity="sha256-mhKRG&#43;99dw17zoc7bfscyjPFikqrid8qDQiGKQZiHT0="><link rel="stylesheet" href="/css/custom.css">
 </head>
 <body>
     <header>
@@ -43,6 +43,20 @@
                         
                         <li>
                             <a href="/" >首页</a>
+                        </li>
+                    
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/" >分类</a>
+                        </li>
+                    
+                
+                    
+                        
+                        <li>
+                            <a href="/tags/" >标签</a>
                         </li>
                     
                 
@@ -126,7 +140,7 @@
                     </svg>
                 </div>
                 <div class="stat-content">
-                    <span class="stat-value">2</span>
+                    <span class="stat-value">1</span>
                     <span class="stat-label">篇总文章</span>
                 </div>
             </div>
@@ -140,7 +154,7 @@
                     </svg>
                 </div>
                 <div class="stat-content">
-                    <span class="stat-value">2</span>
+                    <span class="stat-value">1230</span>
                     <span class="stat-label">总码字量</span>
                 </div>
             </div>
@@ -180,22 +194,11 @@
                     <ul class="category-list-stats">
                         
                         <li>
-                            <a href="/categories/technology/" class="category-item-stats">
-                                <span class="category-name">Technology</span>
+                            <a href="/categories/%E5%A4%87%E4%BB%BD/" class="category-item-stats">
+                                <span class="category-name">备份</span>
                                 <div class="category-progress-wrapper">
                                     <div class="category-progress-bar"
                                         style="width: 100%"></div>
-                                </div>
-                                <span class="category-count">2</span>
-                            </a>
-                        </li>
-                        
-                        <li>
-                            <a href="/categories/tutorial/" class="category-item-stats">
-                                <span class="category-name">教程</span>
-                                <div class="category-progress-wrapper">
-                                    <div class="category-progress-bar"
-                                        style="width: 50%"></div>
                                 </div>
                                 <span class="category-count">1</span>
                             </a>
@@ -219,16 +222,8 @@
                 <div class="stats-chart-card card tag-cloud-container">
                     <div class="tag-cloud-stats">
                         
-                        <a href="/tags/hugo/" class="tag-item-stats">
-                            Hugo <span>3</span>
-                        </a>
-                        
-                        <a href="/tags/scss/" class="tag-item-stats">
-                            SCSS <span>1</span>
-                        </a>
-                        
-                        <a href="/tags/%E6%A0%B7%E5%BC%8F%E5%AE%9A%E5%88%B6/" class="tag-item-stats">
-                            样式定制 <span>1</span>
+                        <a href="/tags/%E6%B8%B8%E6%88%8F/" class="tag-item-stats">
+                            游戏 <span>1</span>
                         </a>
                         
                     </div>
@@ -352,14 +347,9 @@
             
             
         
-            
-            
-            
-            
-        
 
-        const postPublishDates = ["2026-01-01","2026-01-01"];
-        const postCommitDates = ["2026-01-01T00:00:00","2026-01-01T00:00:00"];
+        const postPublishDates = ["2026-12-05"];
+        const postCommitDates = ["2026-12-05T00:00:00"];
 
     const heatmapData = postPublishDates.reduce((acc, date) => {
         acc[date] = (acc[date] || 0) + 1;

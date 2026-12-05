@@ -9,7 +9,18 @@
         {{ range .Pages }}
         <li>
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <span class="article-word-count">{{ .WordCount }} 字</span>
             <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{ with .GetTerms "categories" }}
+            <span class="article-taxonomy-links">
+                {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+            </span>
+            {{ end }}
+            {{ with .GetTerms "tags" }}
+            <span class="article-taxonomy-links">
+                {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+            </span>
+            {{ end }}
         </li>
         {{ end }}
     </ul>

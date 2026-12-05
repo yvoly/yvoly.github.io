@@ -45,6 +45,7 @@
                             {{- $Page.Date | time.Format $Page.Site.Params.dateFormat.published -}}
                         </time>
                     </span>
+                    <span class="article-meta-group article-word-count">{{ $Page.WordCount }} 字</span>
                 {{ end }}
 
                 {{ if $showReadingTime }}

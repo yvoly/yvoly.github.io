@@ -1,6 +1,29 @@
 <article>
+    {{ $categories := .GetTerms "categories" }}
+    {{ $tags := .GetTerms "tags" }}
+    {{ if or $categories $tags }}
+    <div class="article-taxonomies">
+        {{ with $categories }}
+        <div class="article-categories">
+            {{ range . }}
+            <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+            {{ end }}
+        </div>
+        {{ end }}
+        {{ with $tags }}
+        <div class="article-tags">
+            {{ range . }}
+            <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+            {{ end }}
+        </div>
+        {{ end }}
+    </div>
+    {{ end }}
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}
+    <div class="article-meta">
+        {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}
+        <span class="article-word-count">{{ .WordCount }} 字</span>
+    </div>
     {{ with .Summary }}
     <div class="article-card-summary">
         <div class="article-card-summary-content">{{ . }}</div>

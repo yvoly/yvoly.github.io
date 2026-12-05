@@ -1,0 +1,41 @@
+{{- $termName := lower .Data.Term -}}
+<section class="article-list -grid -compact">
+    {{ range site.RegularPages }}
+        {{ $post := . }}
+        {{ $matchesTerm := false }}
+        {{ range .Params.categories }}
+            {{ if eq (lower .) $termName }}
+                {{ $matchesTerm = true }}
+            {{ end }}
+        {{ end }}
+        {{ if $matchesTerm }}
+            <article>
+                {{ $categories := $post.GetTerms "categories" }}
+                {{ $tags := $post.GetTerms "tags" }}
+                {{ if or $categories $tags }}
+                <div class="article-taxonomies">
+                    {{ with $categories }}
+                    <div class="article-categories">
+                        {{ range . }}
+                        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                        {{ end }}
+                    </div>
+                    {{ end }}
+                    {{ with $tags }}
+                    <div class="article-tags">
+                        {{ range . }}
+                        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                        {{ end }}
+                    </div>
+                    {{ end }}
+                </div>
+                {{ end }}
+                <h2><a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a></h2>
+                <div class="article-meta">
+                    {{ with $post.Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}
+                    <span class="article-word-count">{{ $post.WordCount }} 字</span>
+                </div>
+            </article>
+        {{ end }}
+    {{ end }}
+</section>

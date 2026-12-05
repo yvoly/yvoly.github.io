@@ -1,8 +1,13 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
-<ul>
+{{ if eq .Data.Plural "categories" }}
+{{ with .Description }}<p class="taxonomy-description">{{ . }}</p>{{ end }}
+{{ partial "article-list/category-grid" . }}
+{{ else }}
+<section class="article-list -grid -compact">
     {{ range .Pages }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ partial "article-list/default" . }}
     {{ end }}
-</ul>
+</section>
+{{ end }}
 {{ end }}

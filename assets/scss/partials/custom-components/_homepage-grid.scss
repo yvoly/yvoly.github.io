@@ -1,5 +1,88 @@
 /* Homepage grid layout for article list */
 
+.article-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        background: var(--accent-color);
+        color: var(--accent-color-text);
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: var(--accent-color-darker);
+        }
+    }
+}
+
+.article-taxonomies {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+
+    .article-categories,
+    .article-tags {
+        margin: 0;
+    }
+
+    .article-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        line-height: 1.4;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--card-separator-color);
+            border-radius: 999px;
+            color: var(--card-text-color-secondary);
+            text-decoration: none;
+            transition: border-color 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                border-color: var(--accent-color);
+                color: var(--accent-color);
+            }
+        }
+    }
+}
+
+.article-list .article-meta,
+article > header > .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--card-text-color-tertiary, #8c8c8c);
+    font-size: 0.9rem;
+}
+
+.article-taxonomy-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-left: 0.5rem;
+
+    a {
+        color: var(--card-text-color-secondary);
+    }
+}
+
 .article-list.-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -35,14 +118,15 @@
                     color: var(--accent-color);
                 }
             }
+
         }
 
-        > time {
+        > .article-meta {
             color: var(--card-text-color-tertiary, #8c8c8c);
             font-size: 0.95rem;
         }
 
-        > div {
+        > .article-card-summary {
             margin-top: auto;
             padding-top: 1rem;
             color: var(--card-text-color-secondary);
@@ -172,7 +256,7 @@
                 -webkit-box-orient: vertical;
             }
 
-            .article-meta {
+            .article-details > .article-meta {
                 margin-top: auto;
                 padding-top: 15px;
                 border-top: 1px solid var(--card-separator-color);
@@ -194,5 +278,79 @@
                 }
             }
         }
+    }
+}
+
+.article-list.-grid.-compact {
+    gap: 1rem;
+
+    article {
+        height: auto;
+        min-height: 0;
+        padding: 1rem 1.15rem;
+        background: var(--card-background);
+        border: 1px solid var(--card-separator-color);
+        border-radius: var(--card-border-radius, 14px);
+        box-shadow: var(--shadow-l1);
+
+        > h2 {
+            margin-bottom: 0.4rem;
+            font-size: 1.3rem;
+            line-height: 1.35;
+        }
+
+        > .article-taxonomies {
+            margin-bottom: 0.4rem;
+        }
+
+        > .article-meta {
+            font-size: 0.85rem;
+        }
+
+        .article-card-summary {
+            display: none;
+        }
+    }
+}
+
+.taxonomy-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+
+    .taxonomy-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--card-separator-color);
+        border-radius: var(--card-border-radius, 14px);
+        background: var(--card-background);
+        box-shadow: var(--shadow-l1);
+        color: var(--card-text-color-main);
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-l2);
+        }
+    }
+
+    .taxonomy-card-title {
+        font-weight: 600;
+    }
+
+    .taxonomy-card-count {
+        color: var(--card-text-color-tertiary);
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 500px) {
+    .taxonomy-card-grid {
+        grid-template-columns: 1fr;
     }
 }

@@ -1,8 +1,28 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
+{{ if and (eq .Data.Plural "categories") (eq .Kind "term") }}
+{{ with .Description }}<p class="taxonomy-description">{{ . }}</p>{{ end }}
+{{ partial "article-list/category-grid" . }}
+{{ else if eq .Data.Plural "categories" }}
+<div class="taxonomy-card-grid">
+    {{ range .Pages }}
+    <a class="taxonomy-card" href="{{ .RelPermalink }}">
+        <span class="taxonomy-card-title">{{ .LinkTitle }}</span>
+        <span class="taxonomy-card-count">{{ len .Pages }} 篇</span>
+    </a>
+    {{ end }}
+</div>
+{{ else if eq .Kind "term" }}
+<section class="article-list -grid -compact">
+    {{ range .Pages }}
+    {{ partial "article-list/default" . }}
+    {{ end }}
+</section>
+{{ else }}
 <ul>
     {{ range .Pages }}
     <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
     {{ end }}
 </ul>
+{{ end }}
 {{ end }}

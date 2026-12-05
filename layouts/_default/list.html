@@ -1,12 +1,9 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
 {{ .Content }}
-<ul>
+<section class="article-list -grid">
     {{ range .Pages }}
-    <li>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}
-    </li>
+    {{ partial "article-list/default" . }}
     {{ end }}
-</ul>
+</section>
 {{ end }}

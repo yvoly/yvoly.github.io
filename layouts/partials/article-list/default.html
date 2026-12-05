@@ -1,5 +1,10 @@
 <article>
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}
-    {{ with .Summary }}<div>{{ . }}</div>{{ end }}
+    {{ with .Summary }}
+    <div class="article-card-summary">
+        <div class="article-card-summary-content">{{ . }}</div>
+        <button class="article-card-toggle" type="button" aria-expanded="false">展开全文</button>
+    </div>
+    {{ end }}
 </article>

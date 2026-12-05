@@ -16,6 +16,38 @@
         animation: aboutFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
+    .about-social-links {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+    }
+
+    .about-social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.55rem 0.85rem;
+        border: 1px solid var(--card-separator-color);
+        border-radius: 999px;
+        background: var(--card-background);
+        box-shadow: var(--shadow-l1);
+        color: var(--card-text-color-main);
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .about-social-link:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-l2);
+    }
+
+    .about-social-link svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
     @keyframes aboutFadeIn {
         from { opacity: 0; transform: translateY(10px); }
         to { opacity: 1; transform: translateY(0); }
@@ -279,9 +311,29 @@
 </style>
 
 {{- $fallbackIcons := partial "helper/fallback-icons.html" . -}}
+{{- $githubMenu := index (where site.Menus.social "Identifier" "github") 0 -}}
+{{- $rssMenu := index (where site.Menus.social "Identifier" "RSS") 0 -}}
 
 <div class="about-page-wrapper">
-    
+    <nav class="about-social-links" aria-label="社交链接">
+        {{ with $githubMenu }}
+        <a class="about-social-link" href="{{ .URL }}" {{ if .Params.newTab }}target="_blank" rel="noopener noreferrer"{{ end }}>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ index $fallbackIcons .Params.icon | safeHTML }}</svg>
+            <span>{{ .Name }}</span>
+        </a>
+        {{ end }}
+        {{ with $rssMenu }}
+        <a class="about-social-link" href="{{ .URL }}" rel="alternate" type="application/rss+xml">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="5" cy="19" r="1"></circle>
+                <path d="M4 4a16 16 0 0 1 16 16"></path>
+                <path d="M4 11a9 9 0 0 1 9 9"></path>
+            </svg>
+            <span>{{ .Name }}</span>
+        </a>
+        {{ end }}
+    </nav>
+
     {{ with .Params.profile }}
     <div class="simple-hero card">
         <div class="hero-greeting">

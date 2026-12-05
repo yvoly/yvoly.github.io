@@ -10,5 +10,43 @@ defaultContentLanguage : "zh"
 # Set hasCJKLanguage to true if DefaultContentLanguage is in [zh-cn ja ko]
 hasCJKLanguage : true
 
+params:
+  sidebar:
+    avatar: "img/avatar.jpg"
+    emoji: "🍿"
+
 pagination:
   pagerSize : 10
+
+menus:
+  main:
+    - identifier: home
+      name: 首页
+      url: /
+      weight: 1
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 2
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 3
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 4
+  social:
+    - identifier: github
+      name: GitHub
+      url: https://github.com/yvoly/yvoly.github.io/tree/main
+      weight: 1
+      params:
+        icon: brand-github
+        newTab: true
+    - identifier: RSS
+      name: RSS
+      url: /index.xml
+      weight: 2
+      params:
+        icon: rss

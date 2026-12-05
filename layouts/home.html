@@ -7,6 +7,37 @@
         {{ end }}
     </section>
 
+    <script>
+        (() => {
+            const initializeCardCollapses = () => {
+                document.querySelectorAll(".article-card-summary").forEach(summary => {
+                    if (summary.dataset.collapseInitialized) return;
+
+                    const content = summary.querySelector(".article-card-summary-content");
+                    const button = summary.querySelector(".article-card-toggle");
+                    if (!content || !button) return;
+
+                    const maxHeight = parseFloat(getComputedStyle(content).fontSize) * 10;
+                    if (content.scrollHeight <= maxHeight) return;
+
+                    summary.dataset.collapseInitialized = "true";
+                    summary.classList.add("is-collapsible", "is-collapsed");
+                    button.addEventListener("click", () => {
+                        const expanded = summary.classList.toggle("is-expanded");
+                        summary.classList.toggle("is-collapsed", !expanded);
+                        button.setAttribute("aria-expanded", String(expanded));
+                        button.textContent = expanded ? "收起内容" : "展开全文";
+                    });
+                });
+            };
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initializeCardCollapses, { once: true });
+            }
+            window.addEventListener("load", initializeCardCollapses, { once: true });
+        })();
+    </script>
+
     {{- partial "pagination.html" . -}}
     {{- partial "footer/footer" . -}}
 {{ end }}

@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ if .Title }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
     {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+    {{ with index (where site.Menus.social "Identifier" "RSS") 0 }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .URL }}" title="{{ site.Title }} - {{ .Name }}">
+    {{ end }}
+    {{- $defaultScheme := site.Params.colorScheme.default | default "auto" -}}
+    <script>
+        (() => {
+            const savedScheme = localStorage.getItem("prefers-color-scheme");
+            const defaultScheme = {{ $defaultScheme | jsonify | safeJS }};
+            const systemScheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.scheme =
+                savedScheme === "dark" || savedScheme === "light"
+                    ? savedScheme
+                    : defaultScheme === "dark" || defaultScheme === "light"
+                        ? defaultScheme
+                        : systemScheme;
+        })();
+    </script>
     {{- with resources.Get "scss/custom.scss" -}}
     {{- $customCSS := . | toCSS | minify | fingerprint -}}
     <link rel="stylesheet" href="{{ $customCSS.RelPermalink }}" integrity="{{ $customCSS.Data.Integrity }}">
@@ -13,12 +30,81 @@
 </head>
 <body>
     <header>
-        <nav>
-            <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+        <nav class="site-nav" aria-label="主导航">
+            <a class="site-nav-brand" href="{{ site.Home.RelPermalink }}">
+                {{ if or site.Params.sidebar.avatar site.Params.sidebar.emoji }}
+                    <span class="site-nav-avatar" aria-hidden="true">
+                        {{ with site.Params.sidebar.avatar }}
+                            {{ with resources.Get . }}<img src="{{ .RelPermalink }}" alt="">{{ end }}
+                        {{ end }}
+                        {{ with site.Params.sidebar.emoji }}
+                            <span class="site-nav-avatar-emoji">{{ . }}</span>
+                        {{ end }}
+                    </span>
+                {{ end }}
+                <span>{{ site.Title }}</span>
+            </a>
+            <ul class="site-nav-links">
+                {{ range site.Menus.main }}
+                    {{ if ne .Identifier "search" }}
+                        {{ $active := or (eq $.RelPermalink .URL) ($.IsMenuCurrent "main" .) }}
+                        <li>
+                            <a href="{{ .URL }}" {{ if $active }}aria-current="page"{{ end }}>{{ .Name }}</a>
+                        </li>
+                    {{ end }}
+                {{ end }}
+            </ul>
+
+            <div class="site-nav-actions">
+                {{ with index (where site.Menus.main "Identifier" "search") 0 }}
+                    <a class="site-nav-tool site-nav-search" href="{{ .URL }}" aria-label="{{ .Name }}" title="{{ .Name }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                        </svg>
+                    </a>
+                {{ end }}
+
+                {{ if site.Params.colorScheme.toggle }}
+                    <button class="site-nav-tool theme-toggle" id="theme-toggle" type="button" aria-label="切换到暗色模式" title="切换到暗色模式" aria-pressed="false">
+                        <span class="theme-icon theme-icon-sun" aria-hidden="true">
+                            {{ with resources.Get "icons/sun.svg" }}{{ .Content | safeHTML }}{{ end }}
+                        </span>
+                        <span class="theme-icon theme-icon-moon" aria-hidden="true">
+                            {{ with resources.Get "icons/moon.svg" }}{{ .Content | safeHTML }}{{ end }}
+                        </span>
+                    </button>
+                {{ end }}
+
+            </div>
         </nav>
     </header>
     <main>
         {{ block "main" . }}{{ end }}
     </main>
+    {{ if site.Params.colorScheme.toggle }}
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const toggle = document.getElementById("theme-toggle");
+            if (!toggle) return;
+
+            const updateToggle = () => {
+                const isDark = root.dataset.scheme === "dark";
+                toggle.setAttribute("aria-pressed", String(isDark));
+                toggle.setAttribute("aria-label", isDark ? "切换到亮色模式" : "切换到暗色模式");
+                toggle.title = isDark ? "切换到亮色模式" : "切换到暗色模式";
+            };
+
+            updateToggle();
+            toggle.addEventListener("click", () => {
+                const nextScheme = root.dataset.scheme === "dark" ? "light" : "dark";
+                root.dataset.scheme = nextScheme;
+                localStorage.setItem("prefers-color-scheme", nextScheme);
+                updateToggle();
+            });
+        })();
+    </script>
+    {{ end }}
 </body>
 </html>

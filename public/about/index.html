@@ -1,15 +1,93 @@
 <!doctype html>
 <html lang="zh">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=31846&amp;path=livereload" data-no-instant defer></script>
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>关于 | 胡言乱语</title>
-    <meta name="description" content="关于本站和作者"><link rel="stylesheet" href="/scss/custom.min.5a1c2e2641cf722660b3ca0123158c93e5c6280fd99e08c1920c5d5bc7123ad8.css" integrity="sha256-WhwuJkHPciZgs8oBIxWMk&#43;XGKA/ZngjBkgxdW8cSOtg="><link rel="stylesheet" href="/css/custom.css">
+    <meta name="description" content="关于本站和作者">
+    
+    <link rel="alternate" type="application/rss+xml" href="/index.xml" title="胡言乱语 - RSS">
+    <script>
+        (() => {
+            const savedScheme = localStorage.getItem("prefers-color-scheme");
+            const defaultScheme = "auto";
+            const systemScheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.scheme =
+                savedScheme === "dark" || savedScheme === "light"
+                    ? savedScheme
+                    : defaultScheme === "dark" || defaultScheme === "light"
+                        ? defaultScheme
+                        : systemScheme;
+        })();
+    </script><link rel="stylesheet" href="/scss/custom.min.27be94accab57b0af4c2ee8ce626e5c3d0cfb228e0f33f97d3108a3dc7b50c40.css" integrity="sha256-J76UrMq1ewr0wu6M5iblw9DPsijg8z&#43;X0xCKPce1DEA="><link rel="stylesheet" href="/css/custom.css">
 </head>
 <body>
     <header>
-        <nav>
-            <a href="/">胡言乱语</a>
+        <nav class="site-nav" aria-label="主导航">
+            <a class="site-nav-brand" href="/">
+                
+                    <span class="site-nav-avatar" aria-hidden="true">
+                        
+                            <img src="/img/avatar.jpg" alt="">
+                        
+                        
+                            <span class="site-nav-avatar-emoji">🍿</span>
+                        
+                    </span>
+                
+                <span>胡言乱语</span>
+            </a>
+            <ul class="site-nav-links">
+                
+                    
+                        
+                        <li>
+                            <a href="/" >首页</a>
+                        </li>
+                    
+                
+                    
+                        
+                        <li>
+                            <a href="/archives/" >归档</a>
+                        </li>
+                    
+                
+                    
+                
+                    
+                        
+                        <li>
+                            <a href="/about/" aria-current="page">关于</a>
+                        </li>
+                    
+                
+            </ul>
+
+            <div class="site-nav-actions">
+                
+                    <a class="site-nav-tool site-nav-search" href="/search/" aria-label="搜索" title="搜索">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                        </svg>
+                    </a>
+                
+
+                
+                    <button class="site-nav-tool theme-toggle" id="theme-toggle" type="button" aria-label="切换到暗色模式" title="切换到暗色模式" aria-pressed="false">
+                        <span class="theme-icon theme-icon-sun" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-sun" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg>
+
+                        </span>
+                        <span class="theme-icon theme-icon-moon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-moon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg>
+
+                        </span>
+                    </button>
+                
+
+            </div>
         </nav>
     </header>
     <main>
@@ -29,6 +107,38 @@
         gap: 2.5rem;
         opacity: 0;
         animation: aboutFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .about-social-links {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+    }
+
+    .about-social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.55rem 0.85rem;
+        border: 1px solid var(--card-separator-color);
+        border-radius: 999px;
+        background: var(--card-background);
+        box-shadow: var(--shadow-l1);
+        color: var(--card-text-color-main);
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .about-social-link:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-l2);
+    }
+
+    .about-social-link svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
     }
 
     @keyframes aboutFadeIn {
@@ -292,7 +402,25 @@
         .detail-label, .detail-content { font-size: 1.4rem; } 
     }
 </style><div class="about-page-wrapper">
-    
+    <nav class="about-social-links" aria-label="社交链接">
+        
+        <a class="about-social-link" href="https://github.com/yvoly/yvoly.github.io/tree/main" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg>
+            <span>GitHub</span>
+        </a>
+        
+        
+        <a class="about-social-link" href="/index.xml" rel="alternate" type="application/rss+xml">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="5" cy="19" r="1"></circle>
+                <path d="M4 4a16 16 0 0 1 16 16"></path>
+                <path d="M4 11a9 9 0 0 1 9 9"></path>
+            </svg>
+            <span>RSS</span>
+        </a>
+        
+    </nav>
+
     
     <div class="simple-hero card">
         <div class="hero-greeting">
@@ -580,5 +708,29 @@
 
 
     </main>
+    
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const toggle = document.getElementById("theme-toggle");
+            if (!toggle) return;
+
+            const updateToggle = () => {
+                const isDark = root.dataset.scheme === "dark";
+                toggle.setAttribute("aria-pressed", String(isDark));
+                toggle.setAttribute("aria-label", isDark ? "切换到亮色模式" : "切换到暗色模式");
+                toggle.title = isDark ? "切换到亮色模式" : "切换到暗色模式";
+            };
+
+            updateToggle();
+            toggle.addEventListener("click", () => {
+                const nextScheme = root.dataset.scheme === "dark" ? "light" : "dark";
+                root.dataset.scheme = nextScheme;
+                localStorage.setItem("prefers-color-scheme", nextScheme);
+                updateToggle();
+            });
+        })();
+    </script>
+    
 </body>
 </html>

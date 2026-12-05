@@ -21,6 +21,13 @@
 				<description>&lt;p&gt;nzw&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>文章标题</title>
+				<link>http://localhost:1313/post/yvoly/</link>
+				<pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/post/yvoly/</guid>
+				<description>&lt;p&gt;wywzxjnzw&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>关于</title>
 				<link>http://localhost:1313/about/</link>
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>

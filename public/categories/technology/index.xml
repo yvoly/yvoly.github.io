@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Technology on 胡言乱语</title>
-		<link>http://localhost:49915/categories/technology/</link>
+		<link>http://localhost:1313/categories/technology/</link>
 		<description>Recent content in Technology on 胡言乱语</description>
 		<generator>Hugo</generator>
 		<language>zh-cn</language>
@@ -12,13 +12,20 @@
 		
 			<lastBuildDate>Thu, 01 Jan 2026 00:00:00 +0000</lastBuildDate>
 		
-			<atom:link href="http://localhost:49915/categories/technology/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="http://localhost:1313/categories/technology/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>1</title>
+				<link>http://localhost:1313/post/yvoly-copy/</link>
+				<pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/post/yvoly-copy/</guid>
+				<description>&lt;p&gt;nzw&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>文章标题</title>
-				<link>http://localhost:49915/post/yvoly/</link>
+				<link>http://localhost:1313/post/yvoly/</link>
 				<pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
-				<guid>http://localhost:49915/post/yvoly/</guid>
-				<description>&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;hugo-stack-starter/&#xD;&#xA;├── .github/workflows/deploy.yml   # GitHub Actions 自动部署&#xD;&#xA;├── assets/&#xD;&#xA;│   └── scss/&#xD;&#xA;│       ├── custom.scss            # 颜色变量、全局样式&#xD;&#xA;│       └── partials/custom-components/&#xD;&#xA;│           ├── _code.scss         # 代码块样式&#xD;&#xA;│           ├── _footer.scss       # Footer 运行时长&#xD;&#xA;│           ├── _homepage-grid.scss # 首页网格布局&#xD;&#xA;│           ├── _mobile-menu.scss  # 移动端导航&#xD;&#xA;│           ├── _timeline.scss     # 时间线 Shortcode&#xD;&#xA;│           └── _title.scss        # 标题分割线 Shortcode&#xD;&#xA;├── config/_default/               # 所有配置文件&#xD;&#xA;├── content/&#xD;&#xA;│   ├── post/                      # 博客文章&#xD;&#xA;│   ├── archives/                  # 归档页&#xD;&#xA;│   ├── search/                    # 搜索页&#xD;&#xA;│   └── stats/                     # 统计页&#xD;&#xA;├── layouts/&#xD;&#xA;│   ├── _default/stats.html        # Stats 统计页布局&#xD;&#xA;│   ├── _partials/&#xD;&#xA;│   │   ├── footer/footer.html     # 运行时长 Footer&#xD;&#xA;│   │   └── sidebar/left.html      # 侧边栏（含移动端导航）&#xD;&#xA;│   └── shortcodes/                # 自定义 Shortcodes&#xD;&#xA;└── i18n/                          # 中英文翻译&#xA;&lt;/code&gt;&lt;/pre&gt;</description>
+				<guid>http://localhost:1313/post/yvoly/</guid>
+				<description>&lt;p&gt;wywzxjnzw&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

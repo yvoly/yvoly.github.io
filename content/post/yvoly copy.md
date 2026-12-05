@@ -6,6 +6,6 @@ categories:
     - Technology
 tags:
     - Hugo
-image: cover.jpg
+image: 
 ---
 nzw

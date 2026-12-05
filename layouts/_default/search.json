@@ -1,0 +1,10 @@
+[
+{{- range $index, $page := site.RegularPages -}}
+    {{- if $index }},{{ end }}
+    {
+        "title": {{ $page.Title | jsonify }},
+        "permalink": {{ $page.Permalink | jsonify }},
+        "content": {{ $page.Plain | jsonify }}
+    }
+{{- end }}
+]

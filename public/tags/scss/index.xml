@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>SCSS on 胡言乱语</title>
+		<link>http://localhost:49915/tags/scss/</link>
+		<description>Recent content in SCSS on 胡言乱语</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 23 Apr 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:49915/tags/scss/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>样式自定义指南</title>
+				<link>http://localhost:49915/post/</link>
+				<pubDate>Mon, 13 Apr 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:49915/post/</guid>
+				<description>&lt;p&gt;本模板的样式系统基于 SCSS，所有自定义样式都在 &lt;code&gt;assets/scss/&lt;/code&gt; 目录下，&lt;strong&gt;不需要修改主题源文件&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;修改主题色&#34;&gt;修改主题色&lt;/h2&gt;&#xA;&lt;p&gt;打开 &lt;code&gt;assets/scss/custom.scss&lt;/code&gt;，修改 &lt;code&gt;:root&lt;/code&gt; 中的 CSS 变量：&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

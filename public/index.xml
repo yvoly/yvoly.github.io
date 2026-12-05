@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>胡言乱语</title>
+		<link>http://localhost:1313/</link>
+		<description>Recent content on 胡言乱语</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 01 Jan 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>1</title>
+				<link>http://localhost:1313/post/yvoly-copy/</link>
+				<pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/post/yvoly-copy/</guid>
+				<description>&lt;p&gt;nzw&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>关于</title>
+				<link>http://localhost:1313/about/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/about/</guid>
+				<description>&lt;h2 id=&#34;-建站历程&#34;&gt;⏳ 建站历程&lt;/h2&gt;&#xA;&lt;ul class=&#34;timeline-container&#34;&gt;&#xA;  &#xA;    &lt;li class=&#34;timeline-item&#34;&gt;&#xA;  &lt;div class=&#34;timeline-marker&#34;&gt;&lt;/div&gt;&#xA;  &lt;div class=&#34;timeline-content&#34;&gt;&#xA;    &lt;p class=&#34;timeline-date&#34;&gt;2024-01&lt;/p&gt;&#xA;    &lt;div class=&#34;timeline-text&#34;&gt;&#xA;    使用 Hugo 和 Stack 主题搭建了这个博客。&#xA;    &lt;/div&gt;&#xA;  &lt;/div&gt;&#xA;&lt;/li&gt;&#xA;&#xA;    &#xA;    &lt;li class=&#34;timeline-item&#34;&gt;&#xA;  &lt;div class=&#34;timeline-marker&#34;&gt;&lt;/div&gt;&#xA;  &lt;div class=&#34;timeline-content&#34;&gt;&#xA;    &lt;p class=&#34;timeline-date&#34;&gt;2024-02&lt;/p&gt;&#xA;    &lt;div class=&#34;timeline-text&#34;&gt;&#xA;    自定义主题并添加了新功能。&#xA;    &lt;/div&gt;&#xA;  &lt;/div&gt;&#xA;&lt;/li&gt;&#xA;&#xA;&#xA;&lt;/ul&gt;</description>
+			</item>
+			<item>
+				<title>归档</title>
+				<link>http://localhost:1313/archives/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/archives/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>搜索</title>
+				<link>http://localhost:1313/search/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/search/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>统计</title>
+				<link>http://localhost:1313/stats/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/stats/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>

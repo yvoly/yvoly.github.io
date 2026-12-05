@@ -1,0 +1,118 @@
+:root {
+    --body-background: #f8f7f2;
+    --accent-color: #1b365d;
+    --accent-color-darker: #202a44;
+    --accent-color-text: #ffffff;
+    --body-text-color: #2d3748;
+    --card-background: #fdfdfb;
+    --card-text-color-main: #333333;
+    --card-text-color-secondary: #5d5d5d;
+    --card-separator-color: rgba(0, 0, 0, 0.08);
+    --card-border-radius: 16px;
+    --shadow-l1: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-scheme="dark"] {
+    --body-background: #101214;
+    --body-text-color: #c9d1d9;
+    --card-background: #1c2128;
+    --card-text-color-main: #edf2f7;
+    --card-text-color-secondary: #aab4be;
+    --card-separator-color: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--body-background);
+    color: var(--body-text-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.7;
+}
+
+body > header,
+body > main {
+    width: min(960px, calc(100% - 3rem));
+    margin-inline: auto;
+}
+
+body > header {
+    padding-block: 1.5rem;
+}
+
+body > main {
+    padding-bottom: 3rem;
+}
+
+a {
+    color: var(--accent-color);
+}
+
+article,
+.article-list article,
+.card {
+    background: var(--card-background);
+    border: 1px solid var(--card-separator-color);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--shadow-l1);
+}
+
+article,
+.article-list article {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+article h1,
+article h2 {
+    margin-top: 0;
+}
+
+#search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+#search-input {
+    min-width: 280px;
+    width: min(520px, 100%);
+    padding: 0.75rem 1rem;
+    color: var(--body-text-color);
+    background: var(--card-background);
+    border: 1px solid var(--card-separator-color);
+    border-radius: 999px;
+}
+
+#search-results {
+    list-style: none;
+    padding: 0;
+}
+
+#search-results li {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    background: var(--card-background);
+    border: 1px solid var(--card-separator-color);
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    body > header,
+    body > main {
+        width: min(100% - 2rem, 960px);
+    }
+
+    #search-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #search-input {
+        min-width: 0;
+    }
+}

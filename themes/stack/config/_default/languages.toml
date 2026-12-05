@@ -1,0 +1,6 @@
+[zh]
+    locale      = "zh-cn"
+    languageName      = "中文"
+    languagedirection = "ltr"
+    title             = "胡言乱语"
+    weight            = 1

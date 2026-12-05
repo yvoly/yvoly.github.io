@@ -1,0 +1,27 @@
+[
+    {
+        "title": "1",
+        "permalink": "http://localhost:1313/post/yvoly-copy/",
+        "content": "nzw\n"
+    },
+    {
+        "title": "关于",
+        "permalink": "http://localhost:1313/about/",
+        "content": "⏳ 建站历程 2024-01\n使用 Hugo 和 Stack 主题搭建了这个博客。 2024-02\n自定义主题并添加了新功能。 "
+    },
+    {
+        "title": "归档",
+        "permalink": "http://localhost:1313/archives/",
+        "content": ""
+    },
+    {
+        "title": "搜索",
+        "permalink": "http://localhost:1313/search/",
+        "content": ""
+    },
+    {
+        "title": "统计",
+        "permalink": "http://localhost:1313/stats/",
+        "content": ""
+    }
+]

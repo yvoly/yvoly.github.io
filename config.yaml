@@ -13,7 +13,7 @@ hasCJKLanguage : true
 params:
   sidebar:
     avatar: "img/avatar.jpg"
-    emoji: "🍿"
+    emoji: "🍟"
 
 pagination:
   pagerSize : 10

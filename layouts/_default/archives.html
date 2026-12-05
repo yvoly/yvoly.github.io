@@ -3,27 +3,21 @@
 {{ $mainSections := site.Params.mainSections | default (slice "post") }}
 {{ $archivePages := where site.RegularPages "Section" "in" $mainSections }}
 {{ range $archivePages.ByDate.Reverse.GroupByDate "2006" }}
-<section>
+<section class="archive-year">
     <h2>{{ .Key }}</h2>
-    <ul>
+    <div class="article-list -grid -compact archive-article-grid">
         {{ range .Pages }}
-        <li>
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-            <span class="article-word-count">{{ .WordCount }} 字</span>
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            {{ with .GetTerms "categories" }}
-            <span class="article-taxonomy-links">
-                {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
-            </span>
-            {{ end }}
-            {{ with .GetTerms "tags" }}
-            <span class="article-taxonomy-links">
-                {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
-            </span>
-            {{ end }}
-        </li>
+        <article>
+            <div class="article-meta">
+                <span class="article-meta-item">
+                    <span class="article-meta-icon" aria-hidden="true">📅</span>
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                </span>
+            </div>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        </article>
         {{ end }}
-    </ul>
+    </div>
 </section>
 {{ end }}
 {{ end }}

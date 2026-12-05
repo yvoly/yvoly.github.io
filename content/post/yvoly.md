@@ -5,7 +5,7 @@ date: 2026-12-05
 categories:
     - 备份
 tags:
-    - 游戏
+    - Minecraft
 image: 
 ---
 ## 原版

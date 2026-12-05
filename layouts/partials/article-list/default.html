@@ -21,13 +21,21 @@
     {{ end }}
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <div class="article-meta">
-        {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}
-        <span class="article-word-count">{{ .WordCount }} 字</span>
+        {{ with .Date }}
+        <span class="article-meta-item">
+            <span class="article-meta-icon" aria-hidden="true">📅</span>
+            <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
+        </span>
+        {{ end }}
+        <span class="article-meta-item article-word-count">
+            <span class="article-meta-icon" aria-hidden="true">📝</span>
+            {{ .WordCount }} 字
+        </span>
     </div>
     {{ with .Summary }}
     <div class="article-card-summary">
         <div class="article-card-summary-content">{{ . }}</div>
-        <button class="article-card-toggle" type="button" aria-expanded="false">展开全文</button>
+        <a class="article-card-read-more" href="{{ $.RelPermalink }}">阅读全文</a>
     </div>
     {{ end }}
 </article>

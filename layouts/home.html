@@ -9,25 +9,47 @@
 
     <script>
         (() => {
+            const truncateSummary = content => {
+                const cutoff = content.getBoundingClientRect().bottom;
+
+                const findLastVisibleTextBlock = node => {
+                    const children = Array.from(node.children);
+                    for (let i = children.length - 1; i >= 0; i -= 1) {
+                        const child = children[i];
+                        const rect = child.getBoundingClientRect();
+                        if (rect.top >= cutoff) continue;
+
+                        const nested = findLastVisibleTextBlock(child);
+                        if (nested) return nested;
+                        if (rect.bottom <= cutoff && child.textContent.trim()) return child;
+                    }
+                    return null;
+                };
+
+                const lastVisibleBlock = findLastVisibleTextBlock(content);
+                if (!lastVisibleBlock) return;
+
+                let node = lastVisibleBlock;
+                while (node !== content) {
+                    while (node.nextSibling) node.nextSibling.remove();
+                    node = node.parentNode;
+                }
+                lastVisibleBlock.append(document.createTextNode("..."));
+            };
+
             const initializeCardCollapses = () => {
                 document.querySelectorAll(".article-card-summary").forEach(summary => {
                     if (summary.dataset.collapseInitialized) return;
 
                     const content = summary.querySelector(".article-card-summary-content");
-                    const button = summary.querySelector(".article-card-toggle");
-                    if (!content || !button) return;
+                    if (!content) return;
 
-                    const maxHeight = parseFloat(getComputedStyle(content).fontSize) * 10;
+                    const maxHeight = parseFloat(getComputedStyle(content).fontSize) * 10.2;
                     if (content.scrollHeight <= maxHeight) return;
 
                     summary.dataset.collapseInitialized = "true";
                     summary.classList.add("is-collapsible", "is-collapsed");
-                    button.addEventListener("click", () => {
-                        const expanded = summary.classList.toggle("is-expanded");
-                        summary.classList.toggle("is-collapsed", !expanded);
-                        button.setAttribute("aria-expanded", String(expanded));
-                        button.textContent = expanded ? "收起内容" : "展开全文";
-                    });
+                    truncateSummary(content);
                 });
             };
 

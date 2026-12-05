@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ if .Title }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+    {{ partial "head/custom.html" . }}
     {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
     {{ with index (where site.Menus.social "Identifier" "RSS") 0 }}
     <link rel="alternate" type="application/rss+xml" href="{{ .URL }}" title="{{ site.Title }} - {{ .Name }}">
@@ -29,9 +30,10 @@
     <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <nav class="site-nav" aria-label="主导航">
-            <a class="site-nav-brand" href="{{ site.Home.RelPermalink }}">
+            {{ $aboutMenu := index (where site.Menus.main "Identifier" "about") 0 }}
+            <a class="site-nav-brand" href="{{ with $aboutMenu }}{{ .URL }}{{ else }}{{ site.Home.RelPermalink }}{{ end }}" aria-label="{{ with $aboutMenu }}{{ .Name }}{{ else }}关于{{ end }}">
                 {{ if or site.Params.sidebar.avatar site.Params.sidebar.emoji }}
                     <span class="site-nav-avatar" aria-hidden="true">
                         {{ with site.Params.sidebar.avatar }}
@@ -42,7 +44,6 @@
                         {{ end }}
                     </span>
                 {{ end }}
-                <span>{{ site.Title }}</span>
             </a>
             <ul class="site-nav-links">
                 {{ range site.Menus.main }}
@@ -106,5 +107,34 @@
         })();
     </script>
     {{ end }}
+    <script>
+        (() => {
+            const header = document.querySelector(".site-header");
+            if (!header) return;
+
+            let lastScrollY = window.scrollY;
+            let updatePending = false;
+            const updateHeader = () => {
+                const currentScrollY = Math.max(window.scrollY, 0);
+                if (currentScrollY <= 32) {
+                    header.classList.remove("is-hidden");
+                    lastScrollY = currentScrollY;
+                } else {
+                    const scrollDelta = currentScrollY - lastScrollY;
+                    if (Math.abs(scrollDelta) >= 4) {
+                        header.classList.toggle("is-hidden", scrollDelta > 0);
+                        lastScrollY = currentScrollY;
+                    }
+                }
+                updatePending = false;
+            };
+
+            window.addEventListener("scroll", () => {
+                if (updatePending) return;
+                updatePending = true;
+                window.requestAnimationFrame(updateHeader);
+            }, { passive: true });
+        })();
+    </script>
 </body>
 </html>

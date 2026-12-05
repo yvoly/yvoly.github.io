@@ -1,17 +1,23 @@
 {{- $IsList := .IsList -}}
 {{- $Page := .Page -}}
+{{- $categories := $Page.GetTerms "categories" -}}
+{{- $tags := $Page.GetTerms "tags" -}}
 <div class="article-details">
-    {{ if $Page.Params.categories }}
-    <header class="article-category">
-        {{ range ($Page.GetTerms "categories") }}
-            {{ $color := partial "helper/color-from-str" .LinkTitle }}
-            {{ $BackgroundColor := default $color.BackgroundColor .Params.style.background }}
-            {{ $TextColor := default $color.TextColor .Params.style.color }}
-            <a href="{{ .RelPermalink }}" style="background-color: {{ $BackgroundColor | safeCSS }}; color: {{ $TextColor | safeCSS }};">
-                {{ .LinkTitle }}
-            </a>
+    {{ if or $categories (and $IsList $tags) }}
+    <div class="article-taxonomies">
+        {{ with $categories }}
+        <div class="article-categories">
+            {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        </div>
         {{ end }}
-    </header>
+        {{ if $IsList }}
+        {{ with $tags }}
+        <div class="article-tags">
+            {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        </div>
+        {{ end }}
+        {{ end }}
+    </div>
     {{ end }}
 
     <div class="article-title-wrapper">
@@ -32,20 +38,22 @@
     {{ $showDate := not $Page.Date.IsZero }}
     {{ $showTime := or $showDate $showReadingTime }}
     {{ $showTranslations := $Page.IsTranslated }}
-    {{ $showTags := and $Page.Site.Params.Article.List.ShowTags ($Page.GetTerms "tags") $IsList }}
     
-    {{ if or $showTime $showTranslations $showTags }}
+    {{ if or $showTime $showTranslations }}
     <footer class="article-meta">
         {{ if $showTime }}
             <div class="inline-meta">
                 {{ if $showDate }}
-                    <span class="article-meta-group" style="display: inline-flex; align-items: center; gap: var(--spacing-md);">
-                        {{ partial "helper/icon" "date" }}
+                    <span class="article-meta-group article-date">
+                        <span class="article-meta-icon" aria-hidden="true">📅</span>
                         <time class="article-time--published" datetime='{{ $Page.Date.Format "2006-01-02T15:04:05Z07:00" }}'>
                             {{- $Page.Date | time.Format $Page.Site.Params.dateFormat.published -}}
                         </time>
                     </span>
-                    <span class="article-meta-group article-word-count">{{ $Page.WordCount }} 字</span>
+                    <span class="article-meta-group article-word-count">
+                        <span class="article-meta-icon" aria-hidden="true">📝</span>
+                        {{ $Page.WordCount }} 字
+                    </span>
                 {{ end }}
 
                 {{ if $showReadingTime }}
@@ -82,14 +90,6 @@
             </div>
         {{ end }}
 
-        {{ if $showTags }}
-            <div class="article-tags inline-meta">
-                {{ partial "helper/icon" "tag" }}
-                {{ range ($Page.GetTerms "tags") }}
-                    <a href="{{ .RelPermalink }}" class="link">{{ .LinkTitle }}</a>
-                {{ end }}
-            </div>
-        {{ end }}
     </footer>
     {{ end }}
 </div>

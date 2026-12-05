@@ -1,30 +1,40 @@
 {{ define "main" }}
-<article>
+<article class="single-article">
     <header>
-        {{ $categories := .GetTerms "categories" }}
-        {{ $tags := .GetTerms "tags" }}
-        {{ if or $categories $tags }}
-        <div class="article-taxonomies">
-            {{ with $categories }}
-            <div class="article-categories">
-                {{ range . }}
-                <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        <div class="article-header-card">
+            <h1>{{ .Title }}</h1>
+            {{ $categories := .GetTerms "categories" }}
+            {{ $tags := .GetTerms "tags" }}
+            {{ if or $categories $tags }}
+            <div class="article-taxonomies">
+                {{ with $categories }}
+                <div class="article-categories">
+                    {{ range . }}
+                    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                    {{ end }}
+                </div>
+                {{ end }}
+                {{ with $tags }}
+                <div class="article-tags">
+                    {{ range . }}
+                    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                    {{ end }}
+                </div>
                 {{ end }}
             </div>
             {{ end }}
-            {{ with $tags }}
-            <div class="article-tags">
-                {{ range . }}
-                <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+            <div class="article-meta">
+                {{ with .Date }}
+                <span class="article-meta-item">
+                    <span class="article-meta-icon" aria-hidden="true">📅</span>
+                    <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
+                </span>
                 {{ end }}
+                <span class="article-meta-item article-word-count">
+                    <span class="article-meta-icon" aria-hidden="true">📝</span>
+                    {{ .WordCount }} 字
+                </span>
             </div>
-            {{ end }}
-        </div>
-        {{ end }}
-        <h1>{{ .Title }}</h1>
-        <div class="article-meta">
-            {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}
-            <span class="article-word-count">{{ .WordCount }} 字</span>
         </div>
     </header>
     {{ $tocEnabled := false }}
@@ -41,4 +51,137 @@
     {{ end }}
     {{ .Content }}
 </article>
+<script>
+    (() => {
+        const card = document.querySelector(".article-header-card");
+        if (!card) return;
+
+        const gradients = [
+            "linear-gradient(120deg, rgba(233, 213, 255, 0.46) 0%, rgba(209, 250, 229, 0.44) 50%, rgba(221, 214, 254, 0.46) 100%)",
+            "linear-gradient(120deg, rgba(221, 214, 254, 0.46) 0%, rgba(220, 252, 231, 0.44) 50%, rgba(237, 233, 254, 0.46) 100%)",
+            "linear-gradient(120deg, rgba(237, 233, 254, 0.46) 0%, rgba(187, 247, 208, 0.4) 50%, rgba(233, 213, 255, 0.46) 100%)"
+        ];
+        const gradient = gradients[Math.floor(Math.random() * gradients.length)];
+        card.style.setProperty("--article-glass-gradient", gradient);
+    })();
+</script>
+{{ if and $tocEnabled .TableOfContents }}
+<script>
+    (() => {
+        const toc = document.querySelector(".article-toc #TableOfContents");
+        if (!toc) return;
+
+        const items = Array.from(toc.querySelectorAll('a[href^="#"]'))
+            .map(link => ({
+                link,
+                heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+            }))
+            .filter(item => item.heading);
+
+        if (!items.length) return;
+
+        const headingCounters = [0, 0, 0, 0, 0];
+        items.forEach(({ link, heading }) => {
+            const level = Number(heading.tagName.slice(1)) - 2;
+            if (level < 0 || level >= headingCounters.length) return;
+
+            for (let index = 0; index < level; index += 1) {
+                if (headingCounters[index] === 0) headingCounters[index] = 1;
+            }
+            headingCounters[level] += 1;
+            headingCounters.fill(0, level + 1);
+
+            const number = `1.${headingCounters.slice(0, level + 1).join(".")}`;
+            const numberLabel = document.createElement("span");
+            numberLabel.className = "article-toc-number";
+            numberLabel.textContent = `${number} `;
+            link.prepend(numberLabel);
+        });
+
+        let updatePending = false;
+        const updateActiveLink = () => {
+            const activationLine = window.innerHeight * 0.25;
+            let activeItem = items[0];
+
+            for (const item of items) {
+                if (item.heading.getBoundingClientRect().top <= activationLine) {
+                    activeItem = item;
+                } else {
+                    break;
+                }
+            }
+
+            items.forEach(item => {
+                if (item === activeItem) {
+                    item.link.setAttribute("aria-current", "location");
+                } else {
+                    item.link.removeAttribute("aria-current");
+                }
+            });
+            updatePending = false;
+        };
+
+        const scheduleUpdate = () => {
+            if (updatePending) return;
+            updatePending = true;
+            window.requestAnimationFrame(updateActiveLink);
+        };
+
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate);
+        updateActiveLink();
+    })();
+</script>
+{{ end }}
+{{ $mainSections := site.Params.mainSections | default (slice "post") }}
+{{ if in $mainSections .Section }}
+<button class="article-reading-progress" type="button" aria-label="回到顶部，阅读进度 0%" title="回到顶部">
+    <svg class="article-reading-progress-ring" viewBox="0 0 56 56" aria-hidden="true">
+        <circle class="article-reading-progress-track" cx="28" cy="28" r="24"></circle>
+        <circle class="article-reading-progress-value-ring" cx="28" cy="28" r="24"></circle>
+    </svg>
+    <svg class="article-reading-progress-arrow" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5m-7 7 7-7 7 7"></path>
+    </svg>
+</button>
+<script>
+    (() => {
+        const article = document.querySelector("main article");
+        const button = document.querySelector(".article-reading-progress");
+        if (!article || !button) return;
+
+        const progressRing = button.querySelector(".article-reading-progress-value-ring");
+        if (!progressRing) return;
+
+        const circumference = progressRing.getTotalLength();
+        progressRing.style.strokeDasharray = `${circumference}`;
+        progressRing.style.strokeDashoffset = `${circumference}`;
+
+        let updatePending = false;
+        const updateProgress = () => {
+            const articleRect = article.getBoundingClientRect();
+            const rightOffset = window.innerWidth - articleRect.right + 12;
+            const scrollDistance = Math.max(articleRect.height - window.innerHeight, 1);
+            const progress = Math.round(Math.min(Math.max(-articleRect.top / scrollDistance, 0), 1) * 100);
+
+            button.style.right = `${Math.max(rightOffset, 12)}px`;
+            progressRing.style.strokeDashoffset = `${circumference * (1 - progress / 100)}`;
+            button.setAttribute("aria-label", `回到顶部，阅读进度 ${progress}%`);
+            button.classList.toggle("is-visible", window.scrollY > 240);
+            updatePending = false;
+        };
+
+        const scheduleUpdate = () => {
+            if (updatePending) return;
+            updatePending = true;
+            window.requestAnimationFrame(updateProgress);
+        };
+
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate);
+        button.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        updateProgress();
+    })();
+</script>
+{{ end }}
 {{ end }}

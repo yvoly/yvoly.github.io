@@ -6,10 +6,12 @@
 {{ else if eq .Data.Plural "categories" }}
 <div class="taxonomy-card-grid">
     {{ range .Pages }}
+    {{ if gt (len .Pages) 0 }}
     <a class="taxonomy-card" href="{{ .RelPermalink }}">
         <span class="taxonomy-card-title">{{ .LinkTitle }}</span>
         <span class="taxonomy-card-count">{{ len .Pages }} 篇</span>
     </a>
+    {{ end }}
     {{ end }}
 </div>
 {{ else if eq .Kind "term" }}
@@ -19,10 +21,16 @@
     {{ end }}
 </section>
 {{ else }}
-<ul>
+<div class="article-taxonomies">
     {{ range .Pages }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ if gt (len .Pages) 0 }}
+    <div class="article-tags">
+        <a href="{{ .RelPermalink }}" aria-label="标签 {{ .LinkTitle }}，{{ len .Pages }} 篇文章">
+            {{ .LinkTitle }}<span class="taxonomy-tag-count">{{ len .Pages }} 篇</span>
+        </a>
+    </div>
     {{ end }}
-</ul>
+    {{ end }}
+</div>
 {{ end }}
 {{ end }}

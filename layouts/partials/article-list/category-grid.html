@@ -32,8 +32,16 @@
                 {{ end }}
                 <h2><a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a></h2>
                 <div class="article-meta">
-                    {{ with $post.Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}
-                    <span class="article-word-count">{{ $post.WordCount }} 字</span>
+                    {{ with $post.Date }}
+                    <span class="article-meta-item">
+                        <span class="article-meta-icon" aria-hidden="true">📅</span>
+                        <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
+                    </span>
+                    {{ end }}
+                    <span class="article-meta-item article-word-count">
+                        <span class="article-meta-icon" aria-hidden="true">📝</span>
+                        {{ $post.WordCount }} 字
+                    </span>
                 </div>
             </article>
         {{ end }}

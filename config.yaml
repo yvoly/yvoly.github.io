@@ -18,6 +18,13 @@ params:
 pagination:
   pagerSize : 10
 
+markup:
+  highlight:
+    noClasses: true
+    style: catppuccin-latte
+  tableOfContents:
+    endLevel: 6
+
 menus:
   main:
     - identifier: home

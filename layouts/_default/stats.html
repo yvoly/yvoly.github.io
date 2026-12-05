@@ -501,14 +501,20 @@
         --gh-l4: #39d353;
     }
 
-    [data-scheme="dark"] .category-progress-bar,
-    [data-scheme="dark"] .habit-bar-fill {
+    :root[data-theme="simple"][data-scheme="dark"] .stats-dashboard {
+        --card-text-color-main: #f5f0e1;
+        --card-text-color-secondary: #e3d8c2;
+        --card-text-color-tertiary: #c1b59f;
+    }
+
+    [data-theme="simple"][data-scheme="dark"] .category-progress-bar,
+    [data-theme="simple"][data-scheme="dark"] .habit-bar-fill {
         background: #ffffff !important;
     }
 
-    [data-scheme="dark"] .category-count,
-    [data-scheme="dark"] .habit-bar-count {
-        color: #ffffff !important;
+    [data-theme="simple"][data-scheme="dark"] .category-count,
+    [data-theme="simple"][data-scheme="dark"] .habit-bar-count {
+        color: #f5f0e1 !important;
     }
 
     .stats-dashboard-wrapper {
@@ -714,8 +720,8 @@
     }
 
     /* 针对深色模式的强制修正（如果变量失效） */
-    [data-scheme="dark"] .category-item-stats {
-        color: #f0f0f0;
+    [data-theme="simple"][data-scheme="dark"] .category-item-stats {
+        color: #f5f0e1;
     }
 
     .category-name {
@@ -784,9 +790,9 @@
         color: #fff;
     }
 
-    [data-scheme="dark"] .tag-item-stats:hover {
+    [data-theme="simple"][data-scheme="dark"] .tag-item-stats:hover {
         background: var(--accent-color);
-        color: #000;
+        color: #f5f0e1;
     }
 
     .tag-item-stats span {
@@ -794,8 +800,50 @@
         opacity: 0.7;
     }
 
-    [data-scheme="dark"] .tag-item-stats {
-        color: #ccc;
+    [data-theme="simple"][data-scheme="dark"] .tag-item-stats {
+        color: #e3d8c2;
+    }
+
+    :root[data-theme="academia"] {
+        --gh-bg: #e6dac5;
+        --gh-l1: #c8b18a;
+        --gh-l2: #a9ae74;
+        --gh-l3: #6fa260;
+        --gh-l4: #317b47;
+    }
+
+    :root[data-theme="academia"] .category-progress-wrapper,
+    :root[data-theme="academia"] .habit-bar-track {
+        background: #eee6d4;
+    }
+
+    :root[data-theme="academia"] .category-progress-bar,
+    :root[data-theme="academia"] .habit-bar-fill {
+        background: #4f8e55 !important;
+    }
+
+    :root[data-theme="academia"] .category-count,
+    :root[data-theme="academia"] .habit-bar-count {
+        color: #4f8e55 !important;
+    }
+
+    :root[data-theme="academia"] .stats-header .section-title,
+    :root[data-theme="academia"] .stats-section-title {
+        color: #f5f0e1;
+    }
+
+    :root[data-theme="academia"] .stats-header .stats-subtitle {
+        color: #e3d8c2;
+    }
+
+    :root[data-theme="academia"] .tag-item-stats,
+    :root[data-theme="academia"] .habit-bar-label {
+        color: #f5f0e1;
+    }
+
+    :root[data-theme="academia"] .tag-item-stats:hover {
+        background: #4f8e55;
+        color: #f5f0e1;
     }
 
     /* Heatmap */

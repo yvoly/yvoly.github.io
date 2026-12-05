@@ -1,23 +1,20 @@
 {{ define "main" }}
+<div class="archive-page">
 <h1>{{ .Title }}</h1>
 {{ $mainSections := site.Params.mainSections | default (slice "post") }}
 {{ $archivePages := where site.RegularPages "Section" "in" $mainSections }}
 {{ range $archivePages.ByDate.Reverse.GroupByDate "2006" }}
 <section class="archive-year">
     <h2>{{ .Key }}</h2>
-    <div class="article-list -grid -compact archive-article-grid">
+    <ol class="archive-article-list">
         {{ range .Pages }}
-        <article>
-            <div class="article-meta">
-                <span class="article-meta-item">
-                    <span class="article-meta-icon" aria-hidden="true">📅</span>
-                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-                </span>
-            </div>
-            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-        </article>
+        <li>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
         {{ end }}
-    </div>
+    </ol>
 </section>
 {{ end }}
+</div>
 {{ end }}

@@ -1,42 +1,56 @@
 /* Code block card style - overrides theme negative margins */
 .article-content .highlight {
-    background-color: var(--pre-background-color);
+    background-color: var(--pre-background-color, var(--code-background-color));
     border-radius: 10px;
     margin: 1.5rem 0 !important;
     padding: 0;
     overflow: hidden;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--code-block-border-color);
     width: 100% !important;
     box-sizing: border-box;
+    position: relative;
 }
 
-[data-scheme="dark"] .article-content .highlight {
-    border: 1px solid rgba(255, 255, 255, 0.05);
+.article-content > pre {
+    position: relative;
+    margin: 1.5rem 0;
+    padding: 0 16px 16px;
+    overflow: auto;
+    border: 1px solid var(--code-block-border-color);
+    border-radius: 10px;
+    background-color: var(--pre-background-color, var(--code-background-color));
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 
 /* Add macOS style to code block top */
-.article-content .highlight:before {
+.article-content .highlight:before,
+.article-content > pre:before {
     content: "";
     display: block;
-    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgeD0iMHB4IiB5PSIwcHgiIHdpZHRoPSI0NTBweCIgaGVpZ2h0PSIxMzBweCI+PGVsbGlwc2UgY3g9IjY1IiBjeT0iNjUiIHJ4PSI1MCIgcnk9IjUyIiBzdHJva2U9InJnYigyMjAsNjAsNTQpIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9InJnYigyMzcsMTA4LDk2KSIvPjxlbGxpcHNlIGN4PSIyMjUiIGN5PSI2NSIgcng9IjUwIiByeT0iNTIiIHN0cm9rZT0icmdiKDIxOCwxNTEsMzMpIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9InJnYigyNDcsMTkzLDgxKSIvPjxlbGxpcHNlIGN4PSIzODUiIGN5PSI2NSIgcng9IjUwIiByeT0iNTIiIHN0cm9rZT0icmdiKDI3LDE2MSwzNykiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0icmdiKDEwMCwyMDAsODYpIi8+PC9zdmc+");
+    background-image: url("/code-header.svg");
     height: 35px;
     width: 100%;
     background-size: 52px;
     background-repeat: no-repeat;
     background-position: 12px center;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid var(--code-block-border-color);
 }
 
-[data-scheme="dark"] .article-content .highlight:before {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+.article-content > pre:before {
+    margin: 0 -16px 12px;
+}
+
+.article-content > pre code {
+    color: var(--inline-code-text-color);
 }
 
 /* Code block content area */
 .article-content .highlight pre {
     padding: 16px;
     margin: 0;
-    background-color: transparent;
+    background-color: var(--pre-background-color, var(--code-background-color)) !important;
+    color: var(--code-text-color) !important;
     width: 100%;
     box-sizing: border-box;
 }

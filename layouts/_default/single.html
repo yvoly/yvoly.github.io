@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="single-article">
     <header>
-        <div class="article-header-card">
+        <div class="article-header-card" data-gradient-seed="{{ crypto.SHA256 .RelPermalink }}">
             <h1>{{ .Title }}</h1>
             {{ $categories := .GetTerms "categories" }}
             {{ $tags := .GetTerms "tags" }}
@@ -49,19 +49,84 @@
         </details>
     </nav>
     {{ end }}
-    {{ .Content }}
+    <div class="article-content">
+        {{ .Content }}
+    </div>
 </article>
+<script>
+    (() => {
+        const labels = {
+            copy: "{{ if eq site.Language.Lang `en` }}Copy{{ else }}复制{{ end }}",
+            copied: "{{ if eq site.Language.Lang `en` }}Copied{{ else }}已复制{{ end }}",
+            failed: "{{ if eq site.Language.Lang `en` }}Copy failed{{ else }}复制失败{{ end }}"
+        };
+        const blocks = document.querySelectorAll(".article-content .highlight, .article-content > pre");
+
+        const copyText = async text => {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.setAttribute("readonly", "");
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            const copied = document.execCommand("copy");
+            textarea.remove();
+            if (!copied) throw new Error("Clipboard copy command was rejected.");
+        };
+
+        blocks.forEach(block => {
+            const pre = block.matches("pre") ? block : block.querySelector("pre");
+            if (!pre) return;
+
+            const code = pre.querySelector("code");
+            const button = document.createElement("button");
+            button.className = "copyCodeButton";
+            button.type = "button";
+            button.textContent = labels.copy;
+            button.setAttribute("aria-label", labels.copy);
+            button.addEventListener("click", async () => {
+                try {
+                    await copyText(code ? code.innerText : pre.innerText);
+                    button.textContent = labels.copied;
+                    button.setAttribute("aria-label", labels.copied);
+                } catch (error) {
+                    console.error("Unable to copy code block.", error);
+                    button.textContent = labels.failed;
+                    button.setAttribute("aria-label", labels.failed);
+                }
+
+                window.setTimeout(() => {
+                    button.textContent = labels.copy;
+                    button.setAttribute("aria-label", labels.copy);
+                }, 2000);
+            });
+            block.appendChild(button);
+        });
+    })();
+</script>
 <script>
     (() => {
         const card = document.querySelector(".article-header-card");
         if (!card) return;
 
-        const gradients = [
-            "linear-gradient(120deg, rgba(233, 213, 255, 0.46) 0%, rgba(209, 250, 229, 0.44) 50%, rgba(221, 214, 254, 0.46) 100%)",
-            "linear-gradient(120deg, rgba(221, 214, 254, 0.46) 0%, rgba(220, 252, 231, 0.44) 50%, rgba(237, 233, 254, 0.46) 100%)",
-            "linear-gradient(120deg, rgba(237, 233, 254, 0.46) 0%, rgba(187, 247, 208, 0.4) 50%, rgba(233, 213, 255, 0.46) 100%)"
+        const seed = card.dataset.gradientSeed;
+        if (!seed) return;
+
+        const seedValue = offset => Number.parseInt(seed.slice(offset, offset + 8), 16);
+        const firstHue = seedValue(0) % 360;
+        const hues = [
+            firstHue,
+            (firstHue + 105 + seedValue(8) % 31) % 360,
+            (firstHue + 225 + seedValue(16) % 31) % 360
         ];
-        const gradient = gradients[Math.floor(Math.random() * gradients.length)];
+        const colors = hues.map(hue => `hsl(${hue} 78% 88% / 0.46)`);
+        const gradient = `linear-gradient(120deg, ${colors.join(", ")})`;
         card.style.setProperty("--article-glass-gradient", gradient);
     })();
 </script>
@@ -80,6 +145,20 @@
 
         if (!items.length) return;
 
+        const setActiveItem = activeItem => {
+            items.forEach(item => {
+                if (item === activeItem) {
+                    item.link.setAttribute("aria-current", "location");
+                } else {
+                    item.link.removeAttribute("aria-current");
+                }
+            });
+        };
+
+        items.forEach(item => {
+            item.link.addEventListener("click", () => setActiveItem(item));
+        });
+
         const headingCounters = [0, 0, 0, 0, 0];
         items.forEach(({ link, heading }) => {
             const level = Number(heading.tagName.slice(1)) - 2;
@@ -91,11 +170,58 @@
             headingCounters[level] += 1;
             headingCounters.fill(0, level + 1);
 
-            const number = `1.${headingCounters.slice(0, level + 1).join(".")}`;
+            const number = `${headingCounters.slice(0, level + 1).join(".")}.`;
             const numberLabel = document.createElement("span");
             numberLabel.className = "article-toc-number";
             numberLabel.textContent = `${number} `;
             link.prepend(numberLabel);
+
+            const childList = link.nextElementSibling;
+            if (level > 0 && childList && childList.tagName === "UL") {
+                childList.hidden = true;
+                link.setAttribute("aria-expanded", "false");
+                const item = link.closest("li");
+                if (!item) return;
+
+                let collapseTimer = 0;
+                const cancelCollapse = () => {
+                    window.clearTimeout(collapseTimer);
+                    collapseTimer = 0;
+                };
+                const setExpanded = expanded => {
+                    link.setAttribute("aria-expanded", String(expanded));
+                    childList.hidden = !expanded;
+
+                    if (!expanded) {
+                        childList.querySelectorAll("ul").forEach(list => {
+                            list.hidden = true;
+                        });
+                        childList.querySelectorAll('a[aria-expanded="true"]').forEach(nestedLink => {
+                            nestedLink.setAttribute("aria-expanded", "false");
+                        });
+                    }
+                };
+                const scheduleCollapse = () => {
+                    cancelCollapse();
+                    collapseTimer = window.setTimeout(() => {
+                        setExpanded(false);
+                        collapseTimer = 0;
+                    }, 180);
+                };
+
+                item.addEventListener("mouseenter", () => {
+                    cancelCollapse();
+                    setExpanded(true);
+                });
+                item.addEventListener("mouseleave", scheduleCollapse);
+                item.addEventListener("focusin", () => {
+                    cancelCollapse();
+                    setExpanded(true);
+                });
+                item.addEventListener("focusout", event => {
+                    if (!item.contains(event.relatedTarget)) scheduleCollapse();
+                });
+            }
         });
 
         let updatePending = false;
@@ -111,13 +237,7 @@
                 }
             }
 
-            items.forEach(item => {
-                if (item === activeItem) {
-                    item.link.setAttribute("aria-current", "location");
-                } else {
-                    item.link.removeAttribute("aria-current");
-                }
-            });
+            setActiveItem(activeItem);
             updatePending = false;
         };
 

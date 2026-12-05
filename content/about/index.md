@@ -1,6 +1,6 @@
 ---
 title: "关于"
-description: "关于本站和作者"
+description: "关于作者"
 layout: "about"
 
 profile:

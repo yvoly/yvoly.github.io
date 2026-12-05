@@ -10,17 +10,25 @@
     <link rel="alternate" type="application/rss+xml" href="{{ .URL }}" title="{{ site.Title }} - {{ .Name }}">
     {{ end }}
     {{- $defaultScheme := site.Params.colorScheme.default | default "auto" -}}
+    <script type="application/json" id="site-themes">[{"id":"simple","name":"简洁","scheme":"light"},{"id":"academia","name":"暗黑学院风","scheme":"dark"}]</script>
     <script>
         (() => {
+            const root = document.documentElement;
+            const themes = JSON.parse(document.getElementById("site-themes").textContent);
+            const savedTheme = localStorage.getItem("prefers-site-theme");
             const savedScheme = localStorage.getItem("prefers-color-scheme");
             const defaultScheme = {{ $defaultScheme | jsonify | safeJS }};
             const systemScheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-            document.documentElement.dataset.scheme =
-                savedScheme === "dark" || savedScheme === "light"
-                    ? savedScheme
-                    : defaultScheme === "dark" || defaultScheme === "light"
-                        ? defaultScheme
-                        : systemScheme;
+            const preferredScheme = savedScheme === "dark" || savedScheme === "light"
+                ? savedScheme
+                : defaultScheme === "dark" || defaultScheme === "light"
+                    ? defaultScheme
+                    : systemScheme;
+            const theme = themes.find(item => item.id === savedTheme)
+                || themes.find(item => item.scheme === preferredScheme)
+                || themes[0];
+            root.dataset.theme = theme.id;
+            root.dataset.scheme = theme.scheme;
         })();
     </script>
     {{- with resources.Get "scss/custom.scss" -}}
@@ -67,13 +75,13 @@
                 {{ end }}
 
                 {{ if site.Params.colorScheme.toggle }}
-                    <button class="site-nav-tool theme-toggle" id="theme-toggle" type="button" aria-label="切换到暗色模式" title="切换到暗色模式" aria-pressed="false">
-                        <span class="theme-icon theme-icon-sun" aria-hidden="true">
-                            {{ with resources.Get "icons/sun.svg" }}{{ .Content | safeHTML }}{{ end }}
-                        </span>
-                        <span class="theme-icon theme-icon-moon" aria-hidden="true">
-                            {{ with resources.Get "icons/moon.svg" }}{{ .Content | safeHTML }}{{ end }}
-                        </span>
+                    <button class="site-nav-tool theme-toggle" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a9 9 0 1 0 9 9c0-1.1-.9-2-2-2h-1.2a2 2 0 0 1-1.5-3.3A2 2 0 0 0 14.8 3H12Z"></path>
+                            <circle cx="7.5" cy="11" r="1"></circle>
+                            <circle cx="10" cy="7.5" r="1"></circle>
+                            <circle cx="6.8" cy="15" r="1"></circle>
+                        </svg>
                     </button>
                 {{ end }}
 
@@ -83,30 +91,34 @@
     <main>
         {{ block "main" . }}{{ end }}
     </main>
-    {{ if site.Params.colorScheme.toggle }}
     <script>
         (() => {
             const root = document.documentElement;
+            const themes = JSON.parse(document.getElementById("site-themes").textContent);
             const toggle = document.getElementById("theme-toggle");
             if (!toggle) return;
 
             const updateToggle = () => {
-                const isDark = root.dataset.scheme === "dark";
-                toggle.setAttribute("aria-pressed", String(isDark));
-                toggle.setAttribute("aria-label", isDark ? "切换到亮色模式" : "切换到暗色模式");
-                toggle.title = isDark ? "切换到亮色模式" : "切换到暗色模式";
+                const currentIndex = Math.max(themes.findIndex(item => item.id === root.dataset.theme), 0);
+                const currentTheme = themes[currentIndex];
+                const nextTheme = themes[(currentIndex + 1) % themes.length];
+                const label = `切换主题：当前${currentTheme.name}，下一主题${nextTheme.name}`;
+                toggle.setAttribute("aria-label", label);
+                toggle.title = label;
             };
 
             updateToggle();
             toggle.addEventListener("click", () => {
-                const nextScheme = root.dataset.scheme === "dark" ? "light" : "dark";
-                root.dataset.scheme = nextScheme;
-                localStorage.setItem("prefers-color-scheme", nextScheme);
+                const currentIndex = Math.max(themes.findIndex(item => item.id === root.dataset.theme), 0);
+                const nextTheme = themes[(currentIndex + 1) % themes.length];
+                root.dataset.theme = nextTheme.id;
+                root.dataset.scheme = nextTheme.scheme;
+                localStorage.setItem("prefers-site-theme", nextTheme.id);
+                localStorage.setItem("prefers-color-scheme", nextTheme.scheme);
                 updateToggle();
             });
         })();
     </script>
-    {{ end }}
     <script>
         (() => {
             const header = document.querySelector(".site-header");

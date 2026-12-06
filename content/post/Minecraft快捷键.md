@@ -1,7 +1,9 @@
 ---
 title: "Minecraft快捷键"
+slug: "minecraft"
 description: "快捷键备份"
 date: 2026-12-05
+lastmod: 
 categories:
     - 备份
 tags:

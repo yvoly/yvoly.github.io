@@ -1,1 +1,19 @@
-{{- /* Comments are disabled unless a provider is configured. */ -}}
+{{- $comments := .Site.Params.comments -}}
+{{- $waline := $comments.waline -}}
+{{- if and $comments.enabled (eq $comments.provider "waline") $waline.serverURL (ne .Params.comments false) -}}
+{{- $options := dict
+    "el" "#waline"
+    "serverURL" $waline.serverURL
+    "path" .RelPermalink
+    "pageview" $waline.pageview
+    "emoji" $waline.emoji
+    "requiredMeta" $waline.requiredMeta
+    "locale" $waline.locale
+-}}
+<link rel="stylesheet" href="https://unpkg.com/@waline/client@v2/dist/waline.css">
+<div id="waline"></div>
+<script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v2/dist/waline.js";
+    init({{ $options | jsonify | safeJS }});
+</script>
+{{- end -}}

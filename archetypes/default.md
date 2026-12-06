@@ -1,7 +1,13 @@
 ---
 title: "{{ replace .Name "-" " " | title }}"
+slug: 
 description: 
 date: {{ .Date }}
+lastmod: 
+categories:
+    - 
+tags:
+    - 
 image: 
 math: 
 license: 

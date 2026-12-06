@@ -53,6 +53,7 @@
         {{ .Content }}
     </div>
 </article>
+{{ partial "comments/provider/waline" . }}
 <script>
     (() => {
         const labels = {

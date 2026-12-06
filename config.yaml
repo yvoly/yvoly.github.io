@@ -10,6 +10,9 @@ defaultContentLanguage : "zh"
 # Set hasCJKLanguage to true if DefaultContentLanguage is in [zh-cn ja ko]
 hasCJKLanguage : true
 
+permalinks:
+  post: /post/:slug/
+
 params:
   sidebar:
     avatar: "img/avatar.jpg"

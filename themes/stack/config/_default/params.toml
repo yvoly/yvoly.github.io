@@ -22,12 +22,12 @@
     default = "auto"
 
 [comments]
-    enabled  = false
+    enabled  = true
     provider = "waline"
     
 [comments.waline]
     # IMPORTANT: Replace this with your own Waline server URL!
-    serverURL    = "https://waline-demo.liuhouliang.com/"
+    serverURL    = "https://yvoly-comment-h0mu2oxkm-yvoly1.vercel.app/"
     pageview     = true
     emoji        = ["https://unpkg.com/@waline/emojis@1.0.1/weibo"]
     requiredMeta = ["name"]

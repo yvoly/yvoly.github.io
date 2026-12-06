@@ -5,4 +5,6 @@ layout: "search"
 outputs:
     - html
     - json
+build:
+    list: never
 ---

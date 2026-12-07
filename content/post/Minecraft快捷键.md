@@ -1,14 +1,20 @@
 ---
-title: "Minecraft快捷键"
-slug: "minecraft"
-description: "快捷键备份"
+title: Minecraft快捷键
+slug: minecraft
+description: 快捷键备份
 date: 2026-12-05
-lastmod: 
+lastmod:
 categories:
-    - 备份
+  - 备份
 tags:
-    - Minecraft
-image: 
+  - Minecraft
+image:
+math:
+license:
+comments: true
+draft: false
+build:
+  list: always
 ---
 ## 原版
 - 双击W丨按住Ctrl：​​疾跑

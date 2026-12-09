@@ -2,35 +2,16 @@
  * Custom styles for Hugo Theme Stack v4
  */
 
-@import "partials/custom-components/homepage-grid";
-@import "partials/custom-components/mobile-menu";
-@import "partials/custom-components/footer";
-@import "partials/custom-components/code";
-@import "partials/custom-components/title";
-@import "partials/custom-components/timeline";
+@use "partials/custom-components/homepage-grid";
+@use "partials/custom-components/mobile-menu";
+@use "partials/custom-components/footer";
+@use "partials/custom-components/code";
+@use "partials/custom-components/title";
+@use "partials/custom-components/timeline";
 
 .article-content {
     font-family: "LXGW WenKai Screen R", sans-serif;
     color: var(--card-text-color-main);
-
-    table {
-        width: 100%;
-        margin: 1.25rem 0;
-        border: 1px solid var(--card-text-color-tertiary);
-        border-collapse: collapse;
-    }
-
-    th,
-    td {
-        padding: 0.55rem 0.75rem;
-        border: 1px solid var(--card-text-color-tertiary);
-        text-align: left;
-    }
-
-    th {
-        background-color: var(--card-background-selected);
-        color: var(--card-text-color-main);
-    }
 
     blockquote {
         margin: 0.75rem 0;
@@ -64,6 +45,55 @@
 
     pre {
         font-size: 0.9em;
+    }
+}
+
+.article-content table,
+.article-card-summary-content table {
+    width: 100%;
+    margin: 1.25rem 0;
+    border: 1px solid var(--card-text-color-tertiary);
+    border-collapse: collapse;
+}
+
+.article-card-summary-content table {
+    margin: 0.5rem 0;
+}
+
+.article-content th,
+.article-content td,
+.article-card-summary-content th,
+.article-card-summary-content td {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--card-text-color-tertiary);
+    text-align: left;
+}
+
+.article-content th,
+.article-card-summary-content th {
+    background-color: var(--card-background-selected);
+    color: var(--card-text-color-main);
+}
+
+.article-content del[role="button"],
+.article-card-summary-content del[role="button"] {
+    border-radius: 0.15em;
+    background: #111;
+    color: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.18s ease, color 0.18s ease;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+
+    &:focus-visible {
+        outline: 2px solid var(--accent-color);
+        outline-offset: 2px;
+    }
+
+    &.is-revealed {
+        background: transparent;
+        color: inherit;
     }
 }
 
@@ -903,7 +933,7 @@ body > main:has(> .single-article) {
 .archive-article-list {
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--card-separator-color);
+    border-top: 1px solid var(--card-text-color-tertiary);
     list-style: none;
 
     > li {
@@ -911,7 +941,7 @@ body > main:has(> .single-article) {
         align-items: baseline;
         gap: 0.25rem 0.75rem;
         padding: 0.4rem 0.25rem;
-        border-bottom: 1px solid var(--card-separator-color);
+        border-bottom: 1px solid var(--card-text-color-tertiary);
     }
 
     time {

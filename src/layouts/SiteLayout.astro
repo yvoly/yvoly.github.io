@@ -1,0 +1,209 @@
+---
+import "../styles/site.scss";
+import avatar from "../../assets/img/avatar.jpg";
+import favicon from "../../assets/img/favicon.jpg";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = "记录生活、兴趣与折腾。" } = Astro.props;
+const pageTitle = title ? `${title} | 胡言乱语` : "胡言乱语";
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="simple" data-scheme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f7f2" />
+    <title>{pageTitle}</title>
+    <link rel="icon" href={favicon.src} type="image/jpeg" />
+    <link
+      rel="stylesheet"
+      href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreenr.css"
+    />
+    <link rel="stylesheet" href="/css/custom.css" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const savedTheme = localStorage.getItem("prefers-site-theme");
+        const savedScheme = localStorage.getItem("prefers-color-scheme");
+        const theme = savedTheme === "academia" ? "academia" : "simple";
+        const scheme = savedScheme === "dark" ? "dark" : "light";
+        root.dataset.theme = theme;
+        root.dataset.scheme = scheme;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="主导航">
+        <a class="site-nav-brand" href="/about/" aria-label="关于">
+          <span class="site-nav-avatar" aria-hidden="true">
+            <img src={avatar.src} alt="" />
+            <span class="site-nav-avatar-emoji">🍟</span>
+          </span>
+        </a>
+        <ul class="site-nav-links">
+          <li><a href="/">首页</a></li>
+          <li><a href="/categories/">分类</a></li>
+          <li><a href="/tags/">标签</a></li>
+          <li><a href="/archives/">归档</a></li>
+          <li><a href="/about/">关于</a></li>
+        </ul>
+        <div class="site-nav-actions">
+          <a class="site-nav-tool site-nav-search" href="/search/" aria-label="搜索" title="搜索">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+          </a>
+          <button class="site-nav-tool theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 9 9c-1.1 0-2-.9-2-2v-1.2a2 2 0 0 0-3.3-1.5A2 2 0 0 1 12 5.8V3Z"></path>
+              <circle cx="7.5" cy="11" r="1"></circle>
+              <circle cx="10" cy="7.5" r="1"></circle>
+              <circle cx="6.8" cy="15" r="1"></circle>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer-content">
+        <section class="copyright">&copy; {currentYear} 胡言乱语</section>
+        <section class="powerby site-attribution">
+          使用 <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> 构建
+        </section>
+      </div>
+    </footer>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const themes = [
+          { id: "simple", scheme: "light", name: "简洁" },
+          { id: "academia", scheme: "dark", name: "暗黑学院风" },
+        ];
+        const toggle = document.querySelector(".theme-toggle");
+        if (toggle) {
+          const updateLabel = () => {
+            const current = themes.findIndex((theme) => theme.id === root.dataset.theme);
+            const next = themes[(current + 1) % themes.length];
+            toggle.setAttribute("aria-label", `切换主题：当前${themes[current].name}，下一主题${next.name}`);
+          };
+          updateLabel();
+          toggle.addEventListener("click", () => {
+            const index = themes.findIndex((theme) => theme.id === root.dataset.theme);
+            const next = themes[(index + 1) % themes.length];
+            root.dataset.theme = next.id;
+            root.dataset.scheme = next.scheme;
+            localStorage.setItem("prefers-site-theme", next.id);
+            localStorage.setItem("prefers-color-scheme", next.scheme);
+            updateLabel();
+          });
+        }
+
+        document.querySelectorAll(".article-content del, .article-card-summary-content del").forEach((spoiler) => {
+          spoiler.setAttribute("role", "button");
+          spoiler.setAttribute("tabindex", "0");
+          spoiler.setAttribute("aria-expanded", "false");
+          spoiler.setAttribute("aria-label", "");
+
+          const toggleSpoiler = () => {
+            const revealed = spoiler.classList.toggle("is-revealed");
+            spoiler.setAttribute("aria-expanded", String(revealed));
+            if (revealed) {
+              spoiler.removeAttribute("aria-label");
+            } else {
+              spoiler.setAttribute("aria-label", "");
+            }
+          };
+
+          spoiler.addEventListener("click", toggleSpoiler);
+          spoiler.addEventListener("keydown", (event) => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            toggleSpoiler();
+          });
+        });
+
+        const updateSummary = (summary) => {
+          const content = summary.querySelector(".article-card-summary-content");
+          if (!content) return;
+
+          const maxHeight = parseFloat(getComputedStyle(content).fontSize) * 10.2;
+          let tableWasTruncated = false;
+          const table = content.querySelector("table");
+
+          if (table) {
+            content.classList.add("has-table-summary");
+            const contentTop = content.getBoundingClientRect().top;
+            const body = table.tBodies[0];
+            const tableExtent = () =>
+              table.getBoundingClientRect().bottom - contentTop + parseFloat(getComputedStyle(table).marginBottom);
+            let tableBlock = table;
+
+            if (body && tableExtent() > maxHeight + 1) {
+              let markerRow = body.querySelector("[data-summary-ellipsis]");
+              if (!markerRow) {
+                markerRow = document.createElement("tr");
+                markerRow.dataset.summaryEllipsis = "";
+                const markerCell = document.createElement("td");
+                markerCell.colSpan = table.rows[0]?.cells.length || 1;
+                markerCell.textContent = "…";
+                markerRow.append(markerCell);
+                body.append(markerRow);
+              }
+
+              let rows = [...body.rows].filter((row) => row !== markerRow);
+              while (tableExtent() > maxHeight + 1 && rows.length > 0) {
+                rows.pop()?.remove();
+              }
+
+              if (tableExtent() > maxHeight + 1) {
+                tableBlock = document.createElement("span");
+                tableBlock.textContent = "…";
+                table.replaceWith(tableBlock);
+              }
+              tableWasTruncated = true;
+            } else if (!body && tableExtent() > maxHeight + 1) {
+              tableBlock = document.createElement("span");
+              tableBlock.textContent = "…";
+              table.replaceWith(tableBlock);
+              tableWasTruncated = true;
+            }
+
+            if (tableWasTruncated) {
+              while (tableBlock.parentElement && tableBlock.parentElement !== content) {
+                tableBlock = tableBlock.parentElement;
+              }
+              while (tableBlock.nextElementSibling) {
+                tableBlock.nextElementSibling.remove();
+              }
+            }
+          }
+
+          if (tableWasTruncated || content.querySelector("[data-summary-ellipsis]") || content.scrollHeight > content.clientHeight + 1) {
+            summary.classList.add("is-collapsible");
+          } else {
+            summary.classList.remove("is-collapsible");
+          }
+        };
+
+        const updateSummaries = () => {
+          document.querySelectorAll(".article-card-summary").forEach(updateSummary);
+        };
+        updateSummaries();
+        document.fonts?.ready.then(updateSummaries);
+        window.addEventListener("resize", updateSummaries, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

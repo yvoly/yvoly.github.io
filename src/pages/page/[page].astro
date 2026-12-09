@@ -1,0 +1,31 @@
+---
+import { getStaticPaths } from "astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getPublishedPosts } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const pageSize = 10;
+  const posts = await getPublishedPosts();
+  const pageCount = Math.ceil(posts.length / pageSize);
+  return Array.from({ length: Math.max(pageCount - 1, 0) }, (_, index) => {
+    const page = index + 2;
+    return {
+      params: { page: String(page) },
+      props: { posts: posts.slice((page - 1) * pageSize, page * pageSize), page, pageCount },
+    };
+  });
+}
+
+const { posts, page, pageCount } = Astro.props;
+---
+
+<SiteLayout title={`首页 · 第 ${page} 页`}>
+  <section class="article-list homepage-masonry -grid">
+    {posts.map((post) => <ArticleCard post={post} home />)}
+  </section>
+  <nav class="pagination" aria-label="分页">
+    <a href={page === 2 ? "/" : `/page/${page - 1}/`}>上一页</a>
+    {page < pageCount && <a href={`/page/${page + 1}/`}>下一页</a>}
+  </nav>
+</SiteLayout>

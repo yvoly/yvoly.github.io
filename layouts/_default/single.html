@@ -2,7 +2,9 @@
 <article class="single-article">
     <header>
         <div class="article-header-card" data-gradient-seed="{{ crypto.SHA256 .RelPermalink }}">
+            {{ if not (in .Params.categories "碎碎念") }}
             <h1>{{ .Title }}</h1>
+            {{ end }}
             {{ $categories := .GetTerms "categories" }}
             {{ $tags := .GetTerms "tags" }}
             {{ if or $categories $tags }}
@@ -41,7 +43,7 @@
     {{ range site.Params.widgets.page }}
         {{ if eq .type "toc" }}{{ $tocEnabled = true }}{{ end }}
     {{ end }}
-    {{ if and $tocEnabled .TableOfContents }}
+    {{ if and $tocEnabled (findRE "<li>" .TableOfContents) }}
     <nav class="article-toc" aria-label="文章目录">
         <details open>
             <summary>目录</summary>

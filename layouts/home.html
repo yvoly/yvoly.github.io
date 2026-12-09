@@ -1,7 +1,7 @@
 {{ define "main" }}
     {{- $paginator := partial "helper/paginator.html" . -}}
 
-    <section class="article-list{{ if .Site.Params.homepage.grid }} -grid{{ end }}">
+    <section class="article-list homepage-masonry{{ if .Site.Params.homepage.grid }} -grid{{ end }}">
         {{ range $index, $element := $paginator.Pages }}
             {{ partial "article-list/default" . }}
         {{ end }}

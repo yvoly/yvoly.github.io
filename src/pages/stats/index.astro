@@ -1,0 +1,82 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { countTerms, getPublishedPosts, getWordCount } from "../../lib/posts";
+
+const posts = await getPublishedPosts();
+const words = posts.reduce((total, post) => total + getWordCount(post.body), 0);
+const categories = countTerms(posts, "categories");
+const tags = countTerms(posts, "tags");
+const activity = new Map();
+for (const post of posts) {
+  const day = post.data.date!.toISOString().slice(0, 10);
+  activity.set(day, (activity.get(day) || 0) + 1);
+}
+const today = new Date();
+const calendarDays = Array.from({ length: 365 }, (_, index) => {
+  const date = new Date(today);
+  date.setDate(today.getDate() - (364 - index));
+  const day = date.toISOString().slice(0, 10);
+  return { day, count: activity.get(day) || 0 };
+});
+---
+
+<SiteLayout title="站点统计">
+  <div class="stats-dashboard-wrapper">
+    <section class="stats-dashboard">
+      <header class="stats-header">
+        <h1 class="section-title">站点统计</h1>
+        <p class="stats-subtitle">记录创作点滴</p>
+      </header>
+      <div class="stats-cards">
+        <div class="stat-card"><strong class="stat-value">{posts.length}</strong><span>篇文章</span></div>
+        <div class="stat-card"><strong class="stat-value">{words.toLocaleString("zh-CN")}</strong><span>字</span></div>
+        <div class="stat-card"><strong id="stats-runtime-days" class="stat-value">0</strong><span>本站运行天数</span></div>
+      </div>
+      <section class="stats-section">
+        <h2>最近一年的发布记录</h2>
+        <div class="activity-grid" aria-label="文章发布热力图">
+          {calendarDays.map(({ day, count }) => (
+            <span class:list={["activity-cell", `level-${Math.min(count, 4)}`]} title={`${day}：${count} 篇`} />
+          ))}
+        </div>
+      </section>
+      <div class="stats-taxonomy-grid">
+        <section class="stats-section">
+          <h2>分类分布</h2>
+          <ul>{categories.map(([name, count]) => <li><span>{name}</span><strong>{count}</strong></li>)}</ul>
+        </section>
+        <section class="stats-section">
+          <h2>标签分布</h2>
+          <ul>{tags.map(([name, count]) => <li><span>{name}</span><strong>{count}</strong></li>)}</ul>
+        </section>
+      </div>
+    </section>
+  </div>
+  <script>
+    const runtime = document.getElementById("stats-runtime-days");
+    if (runtime) {
+      const start = new Date("2026-12-04T00:00:00");
+      runtime.textContent = String(Math.max(Math.floor((Date.now() - start.getTime()) / 86400000), 0));
+    }
+  </script>
+  <style>
+    .stats-dashboard { width: 100%; }
+    .stats-header { margin-bottom: 1.5rem; }
+    .section-title { margin: 0; font-size: 2rem; }
+    .stats-subtitle { color: var(--card-text-color-secondary); }
+    :global(:root[data-theme="academia"]) .stats-subtitle { color: #fff; }
+    .stats-cards, .stats-taxonomy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card, .stats-section { padding: 1.25rem; border: 1px solid var(--card-separator-color); border-radius: 14px; background: var(--card-background); box-shadow: var(--shadow-l1); }
+    .stat-card { display: flex; flex-direction: column; gap: .35rem; }
+    .stat-value { color: var(--accent-color); font-size: 1.8rem; }
+    .activity-grid { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 4px; }
+    .activity-cell { aspect-ratio: 1; border-radius: 3px; background: var(--card-separator-color); }
+    .activity-cell.level-1 { background: #9be9a8; }
+    .activity-cell.level-2 { background: #40c463; }
+    .activity-cell.level-3 { background: #30a14e; }
+    .activity-cell.level-4 { background: #216e39; }
+    .stats-section h2 { margin-top: 0; }
+    .stats-section ul { padding: 0; list-style: none; }
+    .stats-section li { display: flex; justify-content: space-between; padding: .35rem 0; border-bottom: 1px solid var(--card-separator-color); }
+  </style>
+</SiteLayout>

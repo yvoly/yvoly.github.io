@@ -1,0 +1,14 @@
+---
+import ArticleCard from "../../components/ArticleCard.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getPublishedPosts } from "../../lib/posts";
+
+const posts = await getPublishedPosts();
+---
+
+<SiteLayout title="文章">
+  <h1>文章</h1>
+  <section class="article-list -grid">
+    {posts.map((post) => <ArticleCard post={post} />)}
+  </section>
+</SiteLayout>

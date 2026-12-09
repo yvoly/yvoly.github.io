@@ -1,0 +1,127 @@
+---
+import { render } from "astro:content";
+import Comments from "../../components/Comments.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getPostPath, getPostSlug, getPublishedPosts, getWordCount, termPath } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: getPostSlug(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const isMurmur = post.data.categories.includes("碎碎念");
+const toc = headings.filter((heading) => heading.depth >= 2);
+const path = getPostPath(post);
+---
+
+<SiteLayout title={post.data.title} description={post.data.description || undefined}>
+  <article class="single-article">
+    <header>
+      <div class="article-header-card" data-gradient-seed={path}>
+        {!isMurmur && <h1>{post.data.title}</h1>}
+        <div class="article-taxonomies">
+          <div class="article-categories">
+            {post.data.categories.map((category) => (
+              <a href={termPath("categories", category)}>{category}</a>
+            ))}
+          </div>
+          {post.data.tags.length > 0 && (
+            <div class="article-tags">
+              {post.data.tags.map((tag) => (
+                <a href={termPath("tags", tag)}>{tag}</a>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="article-meta">
+          <span class="article-meta-item">
+            <span class="article-meta-icon" aria-hidden="true">📅</span>
+            <time datetime={post.data.date!.toISOString().slice(0, 10)}>
+              {post.data.date!.toISOString().slice(0, 10)}
+            </time>
+          </span>
+          <span class="article-meta-item article-word-count">
+            <span class="article-meta-icon" aria-hidden="true">📝</span>
+            {getWordCount(post.body)} 字
+          </span>
+        </div>
+      </div>
+    </header>
+
+    {toc.length > 0 && (
+      <nav class="article-toc" aria-label="文章目录">
+        <details open>
+          <summary>目录</summary>
+          <ol id="TableOfContents">
+            {toc.map((heading, index) => (
+              <li style={`margin-left:${(heading.depth - 2) * 1.1}rem`}>
+                <a href={`#${heading.slug}`}>{index + 1}. {heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      </nav>
+    )}
+
+    <div class="article-content"><Content /></div>
+  </article>
+  <Comments path={path} enabled={post.data.comments} />
+  <button class="article-reading-progress" type="button" aria-label="回到顶部" title="回到顶部">
+    <svg class="article-reading-progress-ring" viewBox="0 0 56 56" aria-hidden="true">
+      <circle class="article-reading-progress-track" cx="28" cy="28" r="24"></circle>
+      <circle class="article-reading-progress-value-ring" cx="28" cy="28" r="24"></circle>
+    </svg>
+    <svg class="article-reading-progress-arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5m-7 7 7-7 7 7"></path>
+    </svg>
+  </button>
+  <script>
+    document.querySelectorAll(".article-content pre").forEach((pre) => {
+      if (pre.parentElement?.querySelector(".copyCodeButton")) return;
+      const button = document.createElement("button");
+      button.className = "copyCodeButton";
+      button.type = "button";
+      button.textContent = "复制";
+      button.setAttribute("aria-label", "复制");
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText);
+          button.textContent = "已复制";
+        } catch (error) {
+          console.error("Unable to copy code block.", error);
+          button.textContent = "复制失败";
+        }
+        window.setTimeout(() => {
+          button.textContent = "复制";
+        }, 2000);
+      });
+      pre.parentElement?.append(button);
+    });
+
+    const article = document.querySelector(".single-article");
+    const progressButton = document.querySelector(".article-reading-progress");
+    const progressRing = document.querySelector(".article-reading-progress-value-ring");
+    if (article && progressButton && progressRing) {
+      const circumference = progressRing.getTotalLength();
+      progressRing.style.strokeDasharray = `${circumference}`;
+      progressRing.style.strokeDashoffset = `${circumference}`;
+      const update = () => {
+        const rect = article.getBoundingClientRect();
+        const distance = Math.max(article.offsetHeight - window.innerHeight, 1);
+        const progress = Math.min(Math.max(-rect.top / distance, 0), 1);
+        progressRing.style.strokeDashoffset = `${circumference * (1 - progress)}`;
+        progressButton.classList.toggle("is-visible", window.scrollY > 240);
+        progressButton.setAttribute("aria-label", `回到顶部，阅读进度 ${Math.round(progress * 100)}%`);
+      };
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      progressButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      update();
+    }
+  </script>
+</SiteLayout>

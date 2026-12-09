@@ -148,5 +148,32 @@
             }, { passive: true });
         })();
     </script>
+    <script>
+        (() => {
+            document.querySelectorAll(".article-content del, .article-card-summary-content del").forEach(spoiler => {
+                spoiler.setAttribute("role", "button");
+                spoiler.setAttribute("tabindex", "0");
+                spoiler.setAttribute("aria-expanded", "false");
+                spoiler.setAttribute("aria-label", "剧透内容，按回车或空格查看");
+
+                const toggleSpoiler = () => {
+                    const revealed = spoiler.classList.toggle("is-revealed");
+                    spoiler.setAttribute("aria-expanded", String(revealed));
+                    if (revealed) {
+                        spoiler.removeAttribute("aria-label");
+                    } else {
+                        spoiler.setAttribute("aria-label", "剧透内容，按回车或空格查看");
+                    }
+                };
+
+                spoiler.addEventListener("click", toggleSpoiler);
+                spoiler.addEventListener("keydown", event => {
+                    if (event.key !== "Enter" && event.key !== " ") return;
+                    event.preventDefault();
+                    toggleSpoiler();
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

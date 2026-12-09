@@ -1,0 +1,23 @@
+---
+import ArticleCard from "../../components/ArticleCard.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getPublishedPosts } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const terms = [...new Set(posts.flatMap((post) => post.data.tags))];
+  return terms.map((term) => ({
+    params: { term: term.toLowerCase() },
+    props: { term, posts: posts.filter((post) => post.data.tags.includes(term)) },
+  }));
+}
+
+const { term, posts } = Astro.props;
+---
+
+<SiteLayout title={`标签：${term}`}>
+  <h1>{term}</h1>
+  <section class="article-list -grid -compact">
+    {posts.map((post) => <ArticleCard post={post} />)}
+  </section>
+</SiteLayout>

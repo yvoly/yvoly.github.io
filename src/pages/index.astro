@@ -1,0 +1,21 @@
+---
+import ArticleCard from "../components/ArticleCard.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { getPublishedPosts } from "../lib/posts";
+
+const posts = await getPublishedPosts();
+const pageSize = 10;
+const visiblePosts = posts.slice(0, pageSize);
+const hasNextPage = posts.length > pageSize;
+---
+
+<SiteLayout description="一些生活记录、兴趣备份和随手写下的碎碎念。">
+  <section class="article-list homepage-masonry -grid">
+    {visiblePosts.map((post) => <ArticleCard post={post} home />)}
+  </section>
+  {hasNextPage && (
+    <nav class="pagination" aria-label="分页">
+      <a href="/page/2/">下一页</a>
+    </nav>
+  )}
+</SiteLayout>

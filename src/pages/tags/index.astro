@@ -1,0 +1,19 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { countTerms, getPublishedPosts, termPath } from "../../lib/posts";
+
+const tags = countTerms(await getPublishedPosts(), "tags");
+---
+
+<SiteLayout title="标签">
+  <h1>标签</h1>
+  <div class="article-taxonomies tag-index">
+    {tags.map(([tag, count]) => (
+      <div class="article-tags">
+        <a href={termPath("tags", tag)} aria-label={`标签 ${tag}，${count} 篇文章`}>
+          {tag}<span class="taxonomy-tag-count">{count} 篇</span>
+        </a>
+      </div>
+    ))}
+  </div>
+</SiteLayout>

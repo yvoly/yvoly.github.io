@@ -48,6 +48,30 @@
         flex-shrink: 0;
     }
 
+    .about-runtime-callout {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--card-separator-color);
+        border-left: 4px solid var(--accent-color);
+        border-radius: var(--card-border-radius, 14px);
+        background: var(--card-background);
+        box-shadow: var(--shadow-l1);
+        color: var(--card-text-color-secondary);
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    .about-runtime-callout p {
+        margin: 0;
+    }
+
+    .about-runtime-callout strong {
+        color: var(--accent-color);
+    }
+
     @keyframes aboutFadeIn {
         from { opacity: 0; transform: translateY(10px); }
         to { opacity: 1; transform: translateY(0); }
@@ -367,6 +391,31 @@
             {{ end }}
         </div>
     </div>
+    {{ end }}
+
+    {{ with site.Params.footer.launchDate }}
+    <aside class="about-runtime-callout" aria-label="本站运行时间">
+        <span aria-hidden="true">⏱️</span>
+        <p>本站自 {{ dateFormat "2006 年 1  2 日" . }} 启程，至今已陪我走过 <strong id="about-runtime-text">加载中...</strong>。</p>
+    </aside>
+    <script>
+        (() => {
+            const startedAt = new Date("{{ . }}T00:00:00");
+            const output = document.getElementById("about-runtime-text");
+            if (!output || Number.isNaN(startedAt.getTime())) return;
+
+            const updateRuntime = () => {
+                const elapsed = Math.max(Date.now() - startedAt.getTime(), 0);
+                const days = Math.floor(elapsed / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((elapsed % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((elapsed % (1000 * 60 * 60)) / (1000 * 60));
+                output.textContent = `${days} 天 ${hours} 时 ${minutes} 分`;
+            };
+
+            updateRuntime();
+            window.setInterval(updateRuntime, 60000);
+        })();
+    </script>
     {{ end }}
 
     {{ with .Params.links }}

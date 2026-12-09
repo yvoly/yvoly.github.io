@@ -1,0 +1,65 @@
+---
+import { render } from "astro:content";
+import { getPostPath, getWordCount, termPath } from "../lib/posts";
+
+const { post, home = false } = Astro.props;
+const { Content } = await render(post);
+const isMurmur = home && post.data.categories.includes("碎碎念");
+const postPath = getPostPath(post);
+---
+
+<article class:list={["article-card", { "is-murmur": isMurmur }]}>
+  {!isMurmur && (
+    <>
+      <div class="article-taxonomies">
+        <div class="article-categories">
+          {post.data.categories.map((category) => (
+            <a href={termPath("categories", category)}>{category}</a>
+          ))}
+        </div>
+        {post.data.tags.length > 0 && (
+          <div class="article-tags">
+            {post.data.tags.map((tag) => (
+              <a href={termPath("tags", tag)}>{tag}</a>
+            ))}
+          </div>
+        )}
+      </div>
+      <h2><a href={postPath}>{post.data.title}</a></h2>
+      <div class="article-meta">
+        <span class="article-meta-item">
+          <span class="article-meta-icon" aria-hidden="true">📅</span>
+          <time datetime={post.data.date!.toISOString().slice(0, 10)}>
+            {post.data.date!.toISOString().slice(0, 10)}
+          </time>
+        </span>
+        <span class="article-meta-item article-word-count">
+          <span class="article-meta-icon" aria-hidden="true">📝</span>
+          {getWordCount(post.body)} 字
+        </span>
+      </div>
+    </>
+  )}
+  <div class="article-card-summary is-collapsed">
+    <div class="article-card-summary-content"><Content /></div>
+    <a class="article-card-read-more" href={postPath}>阅读全文</a>
+  </div>
+  {isMurmur && <a class="article-card-overlay-link" href={postPath} aria-label={`阅读：${post.data.title}`}></a>}
+</article>
+
+<style>
+  .article-card {
+    position: relative;
+    break-inside: avoid;
+  }
+
+  .article-card.is-murmur > .article-card-summary {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  :global(.article-card-read-more) {
+    position: relative;
+    z-index: 2;
+  }
+</style>

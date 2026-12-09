@@ -1,5 +1,4 @@
 {{- $ThemeVersion := "4.0.0" -}}
-{{- $launchDate := .Site.Params.footer.launchDate -}}
 <footer class="site-footer">
     <div class="site-footer-content">
         <div class="site-footer-mainline">
@@ -11,14 +10,6 @@
                 {{ now.Format "2006" }} {{ default .Site.Title .Site.Copyright }}
             </section>
 
-            {{ with $launchDate }}
-            <section class="powerby site-runtime-section">
-                <a href="{{ "stats/" | relLangURL }}" class="stats-link">
-                    <span class="stats-icon">🚀</span>
-                    <span id="run-time-text">{{ T "footer.loading" }}</span>
-                </a>
-            </section>
-            {{ end }}
         </div>
 
         <section class="powerby site-attribution">
@@ -34,32 +25,4 @@
         </section>
     </div>
 
-    {{ with $launchDate }}
-    <script>
-        (function() {
-            const launchDate = new Date("{{ . }}");
-            if (isNaN(launchDate.getTime())) {
-                return;
-            }
-            function updateRunTime() {
-                const now = new Date();
-                const diff = now - launchDate;
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const el = document.getElementById('run-time-text');
-                if (el) {
-                    const runTimeText = "{{ T `footer.runTime` }}";
-                    if (runTimeText && runTimeText !== "footer.runTime") {
-                        el.textContent = runTimeText.replace('%d', days).replace('%h', hours).replace('%m', mins);
-                    }
-                }
-            }
-            document.addEventListener('DOMContentLoaded', function() {
-                updateRunTime();
-                setInterval(updateRunTime, 60000);
-            });
-        })();
-    </script>
-    {{ end }}
 </footer>

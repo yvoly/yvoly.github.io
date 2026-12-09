@@ -1,0 +1,57 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="搜索">
+  <section class="search-page">
+    <h1>搜索</h1>
+    <form id="search-form" role="search">
+      <label for="search-input">搜索文章</label>
+      <input id="search-input" name="q" type="search" autocomplete="off" placeholder="输入关键词..." />
+    </form>
+    <p id="search-status" aria-live="polite"></p>
+    <ul id="search-results"></ul>
+  </section>
+  <script>
+    const input = document.getElementById("search-input") as HTMLInputElement | null;
+    const results = document.getElementById("search-results");
+    const status = document.getElementById("search-status");
+    let items = [];
+
+    fetch("/search/index.json")
+      .then((response) => {
+        if (!response.ok) throw new Error(`Search index request failed: ${response.status}`);
+        return response.json();
+      })
+      .then((data) => {
+        items = data;
+      })
+      .catch((error) => {
+        console.error("Unable to load the search index.", error);
+        if (status) status.textContent = "搜索索引暂时无法加载。";
+      });
+
+    input?.addEventListener("input", () => {
+      if (!results || !status || !input) return;
+      const query = input.value.trim().toLocaleLowerCase();
+      results.replaceChildren();
+      if (!query) {
+        status.textContent = "";
+        return;
+      }
+
+      const matches = items.filter((item) =>
+        `${item.title} ${item.content} ${item.tags.join(" ")}`.toLocaleLowerCase().includes(query),
+      ).slice(0, 20);
+      status.textContent = `找到 ${matches.length} 篇文章`;
+      for (const item of matches) {
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = item.permalink;
+        link.textContent = item.title;
+        li.append(link);
+        results.append(li);
+      }
+    });
+  </script>
+</SiteLayout>

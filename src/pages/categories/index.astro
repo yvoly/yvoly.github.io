@@ -1,0 +1,19 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { countTerms, getPublishedPosts, termPath } from "../../lib/posts";
+
+const posts = await getPublishedPosts();
+const categories = countTerms(posts, "categories");
+---
+
+<SiteLayout title="分类">
+  <h1>分类</h1>
+  <div class="taxonomy-card-grid">
+    {categories.map(([category, count]) => (
+      <a class="taxonomy-card" href={termPath("categories", category)}>
+        <span class="taxonomy-card-title">{category}</span>
+        <span class="taxonomy-card-count">{count} 篇</span>
+      </a>
+    ))}
+  </div>
+</SiteLayout>

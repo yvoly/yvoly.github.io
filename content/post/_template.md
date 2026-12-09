@@ -12,7 +12,7 @@ image:
 math:
 license:
 comments: true
-draft: false
+draft: true
 build:
   list: always
 ---

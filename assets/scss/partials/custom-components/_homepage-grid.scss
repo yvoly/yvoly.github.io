@@ -148,8 +148,17 @@ article > header > .article-meta {
             width: 100%;
 
             &.is-collapsed .article-card-summary-content {
-                max-height: 10.2em;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 6;
+                line-clamp: 6;
                 overflow: hidden;
+            }
+
+            .article-card-summary-content.has-table-summary {
+                display: block;
+                -webkit-line-clamp: unset;
+                line-clamp: none;
             }
 
             .article-card-summary-content pre {
@@ -279,6 +288,43 @@ article > header > .article-meta {
                     svg { width: 16px; height: 16px; }
                 }
             }
+        }
+    }
+}
+
+.article-list.homepage-masonry.-grid {
+    display: block;
+    columns: 1;
+    column-fill: balance;
+    column-gap: 24px;
+
+    article {
+        position: relative;
+        display: inline-flex;
+        width: 100%;
+        height: auto;
+        margin: 0 0 12px;
+        break-inside: avoid;
+        vertical-align: top;
+    }
+
+    .article-card-overlay-link {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        border-radius: inherit;
+
+        &:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 3px;
+        }
+    }
+
+    @media (min-width: 768px) {
+        columns: 2;
+
+        article {
+            margin-bottom: 18px;
         }
     }
 }

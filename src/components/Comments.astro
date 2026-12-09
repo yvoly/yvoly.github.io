@@ -1,0 +1,23 @@
+---
+const { path, enabled = true } = Astro.props;
+const serverURL = "https://yvoly-comment-h0mu2oxkm-yvoly1.vercel.app/";
+---
+
+{enabled && (
+  <>
+    <link rel="stylesheet" href="https://unpkg.com/@waline/client@v2/dist/waline.css" />
+    <div id="waline"></div>
+    <script is:inline type="module" define:vars={{ path, serverURL }}>
+      import { init } from "https://unpkg.com/@waline/client@v2/dist/waline.js";
+      init({
+        el: "#waline",
+        serverURL,
+        path,
+        pageview: true,
+        emoji: ["https://unpkg.com/@waline/emojis@1.0.1/weibo"],
+        requiredMeta: ["name"],
+        locale: { admin: "Admin", placeholder: "" },
+      });
+    </script>
+  </>
+)}

@@ -8,3 +8,13 @@ profile:
     bio: "爱好很多，但大多小众且浅尝辄止。是的，你所见的这个博客也是我爱好的一部分。特别是在ai出现之后，我只需要许愿，就能生产/魔改出大量符合我审美的主题，多么令人愉悦！生命在于折腾……"
     tags: ["音乐","GGAD","DM48","Minecraft养老玩家","综艺","折腾"]
 ---
+{{< timeline >}}
+
+{{< timeline-item date="2026-12-04" >}}
+用hugo搭建起了我的博客（并开始魔改）
+{{< /timeline-item >}}
+
+{{< timeline-item date="" >}}
+{{< /timeline-item >}}
+
+{{< /timeline >}}

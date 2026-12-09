@@ -42,9 +42,9 @@ darkMode   = "暗色模式"
     resultTitle = "#PAGES_COUNT 个结果 （用时 #TIME_SECONDS 秒）"
 
 [footer]
-    builtWith  = "使用 {{ .Generator }} 构建"
-    designedBy = "主题 {{ .Theme }} @ {{ .DesignedBy }} "
-    runTime    = "🟢 %d 天 %h 时 %m 分"
+    builtWith  = "{{ .Generator }}"
+    designedBy = "{{ .Theme }} @ {{ .DesignedBy }} "
+    runTime    = "%d 天 %h 时 %m 分"
     loading    = "加载中..."
 
 [cookies]

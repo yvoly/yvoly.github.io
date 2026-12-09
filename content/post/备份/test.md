@@ -12,7 +12,7 @@ image:
 math:
 license:
 comments: true
-draft: true
+draft: false
 build:
   list: always
 ---
@@ -33,20 +33,17 @@ build:
 - Third item
 - Fourth item
 ***
-> Dorothy followed her through many of the **beautiful** rooms in her castle.
->> The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.
+> The world is changed.  
+> I feel it in the water.  
+> I feel it in the earth.  
+> I smell it in the air.  
+>> Much that once was is lost, for none now live who remember it.
 ***
-At the command prompt, type `nano`.
-***
-```js
-{
-  "firstName": "John",
-  "lastName": "Smith",
-  "age": 25
-}
+```python
+print("Hello World!")
 ```
 ***
+At the command prompt, type `nano`.
 这是一个链接 [Markdown语法](https://markdown.com.cn "最好的markdown教程")。
-***
 ~~世界是平坦的。~~ 我们现在知道世界是圆的。
 ***

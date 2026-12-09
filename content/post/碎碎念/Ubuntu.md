@@ -1,11 +1,11 @@
 ---
-title: 也是成功安装上Ubuntu了。
+title: Ubuntu
 slug: Ubuntu
 description:
 date: 2026-12-08
 lastmod:
 categories:
-  - Ubuntu
+  - 碎碎念
 tags:
   - Ubuntu
   - Linux
@@ -17,4 +17,4 @@ draft: false
 build:
   list: always
 ---
-也是成功安装上 #Ubuntu 了。
+也是成功安装上Ubuntu了。

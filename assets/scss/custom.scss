@@ -858,6 +858,8 @@ body > main:has(> .single-article) {
 
     #TableOfContents {
         margin-top: 0.5rem;
+        padding-left: 0;
+        list-style: none;
 
         ul {
             margin: 0.35rem 0;

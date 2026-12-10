@@ -110,28 +110,40 @@ const currentYear = new Date().getFullYear();
           });
         }
 
-        document.querySelectorAll(".article-content del, .article-card-summary-content del").forEach((spoiler) => {
+        const spoilers = document.querySelectorAll(".article-content del, .article-card-summary-content del");
+        const setSpoilerRevealed = (spoiler, revealed) => {
+          spoiler.classList.toggle("is-revealed", revealed);
+          spoiler.setAttribute("aria-expanded", String(revealed));
+          if (revealed) {
+            spoiler.removeAttribute("aria-label");
+          } else {
+            spoiler.setAttribute("aria-label", "");
+          }
+        };
+
+        spoilers.forEach((spoiler) => {
           spoiler.setAttribute("role", "button");
           spoiler.setAttribute("tabindex", "0");
           spoiler.setAttribute("aria-expanded", "false");
           spoiler.setAttribute("aria-label", "");
 
-          const toggleSpoiler = () => {
-            const revealed = spoiler.classList.toggle("is-revealed");
-            spoiler.setAttribute("aria-expanded", String(revealed));
-            if (revealed) {
-              spoiler.removeAttribute("aria-label");
-            } else {
-              spoiler.setAttribute("aria-label", "");
-            }
-          };
-
-          spoiler.addEventListener("click", toggleSpoiler);
+          spoiler.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const revealed = !spoiler.classList.contains("is-revealed");
+            spoilers.forEach((other) => setSpoilerRevealed(other, other === spoiler && revealed));
+          });
           spoiler.addEventListener("keydown", (event) => {
             if (event.key !== "Enter" && event.key !== " ") return;
             event.preventDefault();
-            toggleSpoiler();
+            const revealed = !spoiler.classList.contains("is-revealed");
+            spoilers.forEach((other) => setSpoilerRevealed(other, other === spoiler && revealed));
           });
+        });
+
+        document.addEventListener("click", (event) => {
+          const target = event.target instanceof Element ? event.target : null;
+          if (target?.closest(".article-content del, .article-card-summary-content del")) return;
+          spoilers.forEach((spoiler) => setSpoilerRevealed(spoiler, false));
         });
 
         const updateSummary = (summary) => {
@@ -203,6 +215,35 @@ const currentYear = new Date().getFullYear();
         updateSummaries();
         document.fonts?.ready.then(updateSummaries);
         window.addEventListener("resize", updateSummaries, { passive: true });
+
+        const masonryList = document.querySelector(".article-list.homepage-masonry");
+        if (masonryList) {
+          let cards = Array.from(masonryList.children);
+          const originalOrder = cards.slice();
+          const applyMasonry = () => {
+            const twoColumns = window.matchMedia("(min-width: 768px)").matches;
+            const columns = twoColumns ? 2 : 1;
+            if (!twoColumns) {
+              masonryList.classList.remove("is-split");
+              originalOrder.forEach((card) => masonryList.appendChild(card));
+              cards = originalOrder.slice();
+              return;
+            }
+            masonryList.classList.add("is-split");
+            masonryList.replaceChildren();
+            const containers = Array.from({ length: columns }, () => {
+              const column = document.createElement("div");
+              column.className = "masonry-column";
+              masonryList.appendChild(column);
+              return column;
+            });
+            cards = originalOrder.slice();
+            cards.forEach((card, index) => containers[index % columns].appendChild(card));
+          };
+          applyMasonry();
+          document.fonts?.ready.then(applyMasonry);
+          window.addEventListener("resize", applyMasonry, { passive: true });
+        }
       })();
     </script>
   </body>

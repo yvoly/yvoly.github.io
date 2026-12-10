@@ -15,7 +15,20 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const isMurmur = post.data.categories.includes("碎碎念");
-const toc = headings.filter((heading) => heading.depth >= 2);
+
+// 复现正文标题的 CSS counter 编号规则（h2~h6 对应 5 级），确保 TOC 与正文序号一致。
+const sectionCounters = [0, 0, 0, 0, 0];
+const toc = headings
+  .filter((heading) => heading.depth >= 2)
+  .map((heading) => {
+    const level = heading.depth - 2;
+    sectionCounters[level] += 1;
+    for (let i = level + 1; i < sectionCounters.length; i += 1) {
+      sectionCounters[i] = 0;
+    }
+    const number = `${sectionCounters.slice(0, level + 1).join(".")}.`;
+    return { ...heading, number };
+  });
 const path = getPostPath(post);
 ---
 
@@ -58,9 +71,9 @@ const path = getPostPath(post);
         <details open>
           <summary>目录</summary>
           <ol id="TableOfContents">
-            {toc.map((heading, index) => (
+            {toc.map((heading) => (
               <li style={`margin-left:${(heading.depth - 2) * 1.1}rem`}>
-                <a href={`#${heading.slug}`}>{index + 1}. {heading.text}</a>
+                <a href={`#${heading.slug}`}>{heading.number} {heading.text}</a>
               </li>
             ))}
           </ol>
@@ -82,25 +95,28 @@ const path = getPostPath(post);
   </button>
   <script>
     document.querySelectorAll(".article-content pre").forEach((pre) => {
-      if (pre.parentElement?.querySelector(".copyCodeButton")) return;
+      const host = pre.closest(".highlight") || pre;
+      if (host.querySelector(":scope > .copyCodeButton")) return;
       const button = document.createElement("button");
       button.className = "copyCodeButton";
       button.type = "button";
-      button.textContent = "复制";
-      button.setAttribute("aria-label", "复制");
+      button.textContent = "copy";
+      button.setAttribute("aria-label", "copy code");
       button.addEventListener("click", async () => {
+        const code = pre.querySelector("code");
+        const text = code ? code.innerText : pre.innerText;
         try {
-          await navigator.clipboard.writeText(pre.innerText);
-          button.textContent = "已复制";
+          await navigator.clipboard.writeText(text);
+          button.textContent = "copied";
         } catch (error) {
           console.error("Unable to copy code block.", error);
-          button.textContent = "复制失败";
+          button.textContent = "failed";
         }
         window.setTimeout(() => {
-          button.textContent = "复制";
+          button.textContent = "copy";
         }, 2000);
       });
-      pre.parentElement?.append(button);
+      host.appendChild(button);
     });
 
     const article = document.querySelector(".single-article");

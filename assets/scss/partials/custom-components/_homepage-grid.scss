@@ -329,6 +329,31 @@ article > header > .article-meta {
     }
 }
 
+/* JS 分列后的瀑布流：各列独立堆叠，不强制底部对齐 */
+.article-list.homepage-masonry.-grid.is-split {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    columns: auto;
+
+    > .masonry-column {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        > article {
+            display: flex;
+            width: 100%;
+            height: auto;
+            margin: 0;
+            break-inside: auto;
+            vertical-align: baseline;
+        }
+    }
+}
+
 .article-list.-grid.-compact {
     gap: 1rem;
 

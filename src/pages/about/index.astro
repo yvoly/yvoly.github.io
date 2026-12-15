@@ -62,6 +62,19 @@ const tags = ["音乐", "GGAD", "DM48", "Minecraft养老玩家", "折腾"];
         </ol>
       </div>
     </section>
+
+    <section class="about-links-container">
+      <h2 class="section-heading">友链</h2>
+      <div class="about-links-grid">
+        <a class="friend-link-card card" href="https://bo.ke/" target="_blank" rel="noopener noreferrer">
+          <span class="friend-link-icon" aria-hidden="true">🔗</span>
+          <span class="friend-link-info">
+            <strong class="friend-link-title">博客大联盟</strong>
+            <span class="friend-link-url">https://bo.ke/</span>
+          </span>
+        </a>
+      </div>
+    </section>
   </div>
   <Comments path="/about/" />
   <script>
@@ -105,5 +118,14 @@ const tags = ["音乐", "GGAD", "DM48", "Minecraft养老玩家", "折腾"];
     .timeline-item { display: flex; gap: 1rem; }
     .timeline-date { margin: 0 0 .4rem; color: var(--card-text-color-tertiary); }
     .timeline-text { color: var(--card-text-color-main); }
+    .about-links-container { display: flex; flex-direction: column; gap: 1rem; }
+    .section-heading { margin: 0; font-size: 1.7rem; font-weight: 700; padding-left: .5rem; color: var(--card-text-color-main); }
+    .about-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .friend-link-card { display: flex; align-items: center; gap: 1.25rem; padding: 1.5rem; text-decoration: none; color: var(--card-text-color-main); transition: transform .2s ease, box-shadow .2s ease; }
+    .friend-link-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-l2); }
+    .friend-link-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; flex: none; border-radius: 12px; background: var(--card-background-selected); font-size: 1.5rem; }
+    .friend-link-info { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+    .friend-link-title { font-size: 1.2rem; font-weight: 700; color: var(--card-text-color-main); }
+    .friend-link-url { font-size: .95rem; color: var(--card-text-color-tertiary); overflow-wrap: anywhere; }
   </style>
 </SiteLayout>

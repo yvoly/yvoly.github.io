@@ -1,16 +1,16 @@
 ---
 title: ""
 slug: ""
-description:
-date:
-lastmod:
-categories:
+description: 
+date: 
+lastmod: 
+categories: 
   - 
 tags:
   - 
-image:
-math:
-license:
+image: 
+math: 
+license: 
 comments: true
 draft: true
 build:

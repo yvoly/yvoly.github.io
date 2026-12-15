@@ -1,6 +1,6 @@
 ---
-title: 1
-slug: Ubuntu-install
+title: Ubuntu
+slug: 733273334d0945bcb340c49f7611b50f
 description:
 date: 2026-12-08
 lastmod:

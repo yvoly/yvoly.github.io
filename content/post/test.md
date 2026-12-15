@@ -1,18 +1,18 @@
 ---
 title: test
-slug: markdown-test
-description: Markdown语法备份/测试
+slug: test
+description: Markdown语法支持测试
 date: 2026-12-05
 lastmod:
 categories:
-  - 备份
+  - 记录
 tags:
   - Markdown
 image:
 math:
 license:
 comments: true
-draft: false
+draft: true
 build:
   list: always
 ---

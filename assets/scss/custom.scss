@@ -1054,3 +1054,537 @@ body > main:has(> .single-article) {
         bottom: 1rem;
     }
 }
+
+/* ==========================================================================
+   附加主题（9 个）。暗黑学院风复用已有 academia；默认白色为 simple。
+   每个主题用 data-theme 切换，data-scheme 决定是否触发通用暗色行为。
+   注意：这些规则必须位于 :root[data-scheme="dark"] 之后，
+   因为同特异性下后定义者胜出。
+   ========================================================================== */
+
+/* ---------- 构成主义 ---------- */
+:root[data-theme="constructivism"] {
+    --theme-transition: 100ms linear;
+    --body-background: #f2e8d5;
+    --body-text-color: #1a1a1a;
+    --accent-color: #cc0000;
+    --accent-color-rgb: 204, 0, 0;
+    --accent-color-darker: #9e0000;
+    --accent-color-text: #f2e8d5;
+    --article-heading-color: #cc0000;
+    --article-toc-active-background: #f6d9d9;
+    --category-badge-background: #cc0000;
+    --category-badge-text: #f2e8d5;
+    --tag-badge-background: #ebdfc6;
+    --tag-badge-text: #1a1a1a;
+    --tag-badge-hover-background: #cc0000;
+    --tag-badge-hover-text: #f2e8d5;
+    --card-background: #f7f0df;
+    --card-background-selected: #efe3c7;
+    --card-border: #1a1a1a;
+    --card-text-color-main: #1a1a1a;
+    --card-text-color-secondary: #353535;
+    --card-text-color-tertiary: #6b5b3e;
+    --inline-code-text-color: #cc0000;
+    --inline-code-background-color: #ebdfc6;
+    --code-block-border-color: #1a1a1a;
+    --card-separator-color: rgba(26, 26, 26, 0.3);
+    --blockquote-background-color: #ebdfc6;
+    --code-background-color: #1a1a1a;
+    --code-text-color: #f2e8d5;
+    --hr-color: #cc0000;
+    --article-glass-gradient: none;
+    --shadow-l1: 4px 4px 0 #1a1a1a;
+    --shadow-l2: 8px 8px 0 #1a1a1a;
+    --theme-body-font: "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+    --theme-heading-font: "Arial Black", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    --card-radius: 0px;
+    --control-radius: 0px;
+    --card-border-width: 4px;
+}
+
+/* ---------- 柔和野兽派 ---------- */
+:root[data-theme="soft-brutalism"] {
+    --theme-transition: 150ms ease-out;
+    --body-background: #f5f5f5;
+    --body-text-color: #1a1a1a;
+    --accent-color: #db2777;
+    --accent-color-rgb: 219, 39, 119;
+    --accent-color-darker: #be185d;
+    --accent-color-text: #ffffff;
+    --article-heading-color: #1a1a1a;
+    --article-toc-active-background: #fce7f3;
+    --category-badge-background: #262626;
+    --category-badge-text: #ffffff;
+    --tag-badge-background: #fce7f3;
+    --tag-badge-text: #1a1a1a;
+    --tag-badge-hover-background: #f472b6;
+    --tag-badge-hover-text: #1a1a1a;
+    --card-background: #ffffff;
+    --card-background-selected: #f5f5f5;
+    --card-border: #262626;
+    --card-text-color-main: #1a1a1a;
+    --card-text-color-secondary: #404040;
+    --card-text-color-tertiary: #737373;
+    --inline-code-text-color: #1a1a1a;
+    --inline-code-background-color: #f0f0f0;
+    --code-block-border-color: #262626;
+    --card-separator-color: rgba(0, 0, 0, 0.18);
+    --blockquote-background-color: #f5f5f5;
+    --code-background-color: #262626;
+    --code-text-color: #f5f5f5;
+    --hr-color: #262626;
+    --article-glass-gradient: none;
+    --shadow-l1: 4px 4px 0 rgba(0, 0, 0, 0.2);
+    --shadow-l2: 6px 6px 0 rgba(0, 0, 0, 0.24);
+    --theme-body-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --theme-heading-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --card-radius: 0px;
+    --control-radius: 0px;
+    --card-border-width: 2px;
+}
+
+/* ---------- 水彩艺术风 ---------- */
+:root[data-theme="watercolor"] {
+    --theme-transition: 500ms ease-in-out;
+    --body-background: #faf6f0;
+    --body-text-color: #5a3e3e;
+    --accent-color: #b07a7a;
+    --accent-color-rgb: 176, 122, 122;
+    --accent-color-darker: #945f5f;
+    --accent-color-text: #ffffff;
+    --article-heading-color: #5a3e3e;
+    --article-toc-active-background: #f3e7e3;
+    --category-badge-background: #d4a0a0;
+    --category-badge-text: #5a3e3e;
+    --tag-badge-background: rgba(212, 160, 160, 0.16);
+    --tag-badge-text: #5a3e3e;
+    --tag-badge-hover-background: rgba(212, 160, 160, 0.32);
+    --tag-badge-hover-text: #5a3e3e;
+    --card-background: #fffdfb;
+    --card-background-selected: #f7f0ea;
+    --card-border: rgba(212, 160, 160, 0.18);
+    --card-text-color-main: #5a3e3e;
+    --card-text-color-secondary: #7a5c5c;
+    --card-text-color-tertiary: #a38888;
+    --inline-code-text-color: #a86f6f;
+    --inline-code-background-color: #f7ece7;
+    --code-block-border-color: rgba(212, 160, 160, 0.18);
+    --card-separator-color: rgba(212, 160, 160, 0.2);
+    --blockquote-background-color: #f7f0ea;
+    --code-background-color: #f7f0ea;
+    --code-text-color: #5a3e3e;
+    --hr-color: #d4a0a0;
+    --article-glass-gradient: radial-gradient(circle at 28% 18%, rgba(212, 160, 160, 0.16), transparent 62%), radial-gradient(circle at 74% 82%, rgba(123, 184, 212, 0.13), transparent 62%);
+    --shadow-l1: 0 4px 20px rgba(212, 160, 160, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    --shadow-l2: 0 10px 40px rgba(212, 160, 160, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    --theme-body-font: "EB Garamond", Georgia, "Songti SC", serif;
+    --theme-heading-font: "EB Garamond", Georgia, "Songti SC", serif;
+    --card-radius: 32px;
+    --control-radius: 24px;
+    --card-border-width: 1px;
+}
+
+/* ---------- 新艺术运动风 ---------- */
+:root[data-theme="art-nouveau"] {
+    --theme-transition: 600ms ease-in-out;
+    --body-background: #f5f0e1;
+    --body-text-color: #2d5016;
+    --accent-color: #2d5016;
+    --accent-color-rgb: 45, 80, 22;
+    --accent-color-darker: #1f3a0f;
+    --accent-color-text: #f5f0e1;
+    --article-heading-color: #2d5016;
+    --article-toc-active-background: #e8e4c9;
+    --category-badge-background: #2d5016;
+    --category-badge-text: #f5f0e1;
+    --tag-badge-background: #faf7ef;
+    --tag-badge-text: #4a7c3f;
+    --tag-badge-hover-background: #c9a227;
+    --tag-badge-hover-text: #2d5016;
+    --card-background: #faf7ef;
+    --card-background-selected: #f0ebd8;
+    --card-border: rgba(201, 162, 39, 0.5);
+    --card-text-color-main: #2d5016;
+    --card-text-color-secondary: #4a7c3f;
+    --card-text-color-tertiary: #6a5a3a;
+    --inline-code-text-color: #4a7c3f;
+    --inline-code-background-color: #f0ebd8;
+    --code-block-border-color: rgba(201, 162, 39, 0.4);
+    --card-separator-color: rgba(201, 162, 39, 0.3);
+    --blockquote-background-color: #f0ebd8;
+    --code-background-color: #f0ebd8;
+    --code-text-color: #2d5016;
+    --hr-color: #c9a227;
+    --article-glass-gradient: radial-gradient(circle at 50% 0%, rgba(201, 162, 39, 0.12), transparent 70%);
+    --shadow-l1: 0 4px 15px rgba(45, 80, 22, 0.2);
+    --shadow-l2: 0 8px 25px rgba(201, 162, 39, 0.4);
+    --theme-body-font: "Playfair Display", Georgia, "Songti SC", serif;
+    --theme-heading-font: "Playfair Display", Georgia, "Songti SC", serif;
+    --card-radius: 32px;
+    --control-radius: 999px;
+    --card-border-width: 1px;
+}
+
+/* ---------- 伊斯兰几何 ---------- */
+:root[data-theme="islamic-geometry"] {
+    --theme-transition: 400ms ease-in-out;
+    --body-background: #f5ecd7;
+    --body-text-color: #1a3a5c;
+    --accent-color: #8b6f1f;
+    --accent-color-rgb: 139, 111, 31;
+    --accent-color-darker: #6b5518;
+    --accent-color-text: #f5ecd7;
+    --article-heading-color: #1a3a5c;
+    --article-toc-active-background: #ece0c0;
+    --category-badge-background: #1a3a5c;
+    --category-badge-text: #f5ecd7;
+    --tag-badge-background: rgba(201, 167, 78, 0.18);
+    --tag-badge-text: #1a3a5c;
+    --tag-badge-hover-background: #c9a74e;
+    --tag-badge-hover-text: #1a3a5c;
+    --card-background: #faf3e2;
+    --card-background-selected: #efe2c5;
+    --card-border: rgba(201, 167, 78, 0.5);
+    --card-text-color-main: #1a3a5c;
+    --card-text-color-secondary: #2d5580;
+    --card-text-color-tertiary: #5a6a7a;
+    --inline-code-text-color: #8b2332;
+    --inline-code-background-color: #efe2c5;
+    --code-block-border-color: rgba(201, 167, 78, 0.5);
+    --card-separator-color: rgba(201, 167, 78, 0.35);
+    --blockquote-background-color: #efe2c5;
+    --code-background-color: #efe2c5;
+    --code-text-color: #1a3a5c;
+    --hr-color: #c9a74e;
+    --article-glass-gradient: radial-gradient(circle at 50% 0%, rgba(201, 167, 78, 0.14), transparent 70%);
+    --shadow-l1: 0 4px 12px rgba(201, 167, 78, 0.2);
+    --shadow-l2: 0 8px 24px rgba(201, 167, 78, 0.28);
+    --theme-body-font: "EB Garamond", Georgia, "Songti SC", serif;
+    --theme-heading-font: "EB Garamond", Georgia, "Songti SC", serif;
+    --card-radius: 12px;
+    --control-radius: 8px;
+    --card-border-width: 2px;
+}
+
+/* ---------- 魔法阵风 ---------- */
+:root[data-theme="magic-circle"] {
+    --theme-transition: 500ms linear;
+    --body-background: #0a0920;
+    --body-text-color: #e2e8f0;
+    --accent-color: #fbbf24;
+    --accent-color-rgb: 251, 191, 36;
+    --accent-color-darker: #d19a12;
+    --accent-color-text: #0a0920;
+    --article-heading-color: #fbbf24;
+    --article-toc-active-background: #1e1b4b;
+    --category-badge-background: #1e1b4b;
+    --category-badge-text: #fbbf24;
+    --tag-badge-background: rgba(129, 140, 248, 0.15);
+    --tag-badge-text: #a5b4fc;
+    --tag-badge-hover-background: #fbbf24;
+    --tag-badge-hover-text: #0a0920;
+    --card-background: #1e1b4b;
+    --card-background-selected: #262258;
+    --card-border: rgba(251, 191, 36, 0.3);
+    --card-text-color-main: #e2e8f0;
+    --card-text-color-secondary: #b8c0d0;
+    --card-text-color-tertiary: #a5b4fc;
+    --inline-code-text-color: #fbbf24;
+    --inline-code-background-color: #1e1b4b;
+    --code-block-border-color: rgba(251, 191, 36, 0.3);
+    --card-separator-color: rgba(251, 191, 36, 0.2);
+    --blockquote-background-color: #1e1b4b;
+    --code-background-color: #0a0920;
+    --code-text-color: #e2e8f0;
+    --hr-color: #fbbf24;
+    --article-glass-gradient: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.08), transparent 70%);
+    --shadow-l1: 0 0 15px rgba(251, 191, 36, 0.15);
+    --shadow-l2: 0 0 30px rgba(251, 191, 36, 0.4), inset 0 0 15px rgba(251, 191, 36, 0.1);
+    --theme-body-font: Georgia, "Songti SC", serif;
+    --theme-heading-font: "Cinzel", "Trajan Pro", Georgia, serif;
+    --card-radius: 8px;
+    --control-radius: 2px;
+    --card-border-width: 1px;
+}
+
+/* ---------- 装饰艺术风格 ---------- */
+:root[data-theme="art-deco"] {
+    --theme-transition: 250ms ease-out;
+    --body-background: #1a1a2e;
+    --body-text-color: #f5f5dc;
+    --accent-color: #d4af37;
+    --accent-color-rgb: 212, 175, 55;
+    --accent-color-darker: #b8952a;
+    --accent-color-text: #1a1a2e;
+    --article-heading-color: #d4af37;
+    --article-toc-active-background: #2d2d44;
+    --category-badge-background: #d4af37;
+    --category-badge-text: #1a1a2e;
+    --tag-badge-background: rgba(212, 175, 55, 0.12);
+    --tag-badge-text: #d4af37;
+    --tag-badge-hover-background: #d4af37;
+    --tag-badge-hover-text: #1a1a2e;
+    --card-background: #2d2d44;
+    --card-background-selected: #383852;
+    --card-border: rgba(212, 175, 55, 0.6);
+    --card-text-color-main: #f5f5dc;
+    --card-text-color-secondary: #d5d2b0;
+    --card-text-color-tertiary: #a8a68a;
+    --inline-code-text-color: #d4af37;
+    --inline-code-background-color: #22223a;
+    --code-block-border-color: rgba(212, 175, 55, 0.4);
+    --card-separator-color: rgba(212, 175, 55, 0.35);
+    --blockquote-background-color: #2d2d44;
+    --code-background-color: #1a1a2e;
+    --code-text-color: #f5f5dc;
+    --hr-color: #d4af37;
+    --article-glass-gradient: none;
+    --shadow-l1: 0 0 12px rgba(212, 175, 55, 0.35);
+    --shadow-l2: 0 0 20px rgba(212, 175, 55, 0.5);
+    --theme-body-font: Georgia, "Songti SC", serif;
+    --theme-heading-font: "Cinzel", "Trajan Pro", Georgia, serif;
+    --card-radius: 0px;
+    --control-radius: 0px;
+    --card-border-width: 1px;
+}
+
+/* ---------- 粉彩哥特 ---------- */
+:root[data-theme="pastel-gothic"] {
+    --theme-transition: 200ms ease-out;
+    --body-background: #2d1b3d;
+    --body-text-color: #d4a5e3;
+    --accent-color: #d4a5e3;
+    --accent-color-rgb: 212, 165, 227;
+    --accent-color-darker: #b17bc9;
+    --accent-color-text: #2d1b3d;
+    --article-heading-color: #d4a5e3;
+    --article-toc-active-background: #3d2650;
+    --category-badge-background: #d4a5e3;
+    --category-badge-text: #2d1b3d;
+    --tag-badge-background: rgba(126, 200, 200, 0.15);
+    --tag-badge-text: #7ec8c8;
+    --tag-badge-hover-background: #f5a5b8;
+    --tag-badge-hover-text: #2d1b3d;
+    --card-background: #1a1225;
+    --card-background-selected: #271a34;
+    --card-border: rgba(212, 165, 227, 0.3);
+    --card-text-color-main: #d4a5e3;
+    --card-text-color-secondary: #b8a5f5;
+    --card-text-color-tertiary: #7ec8c8;
+    --inline-code-text-color: #f5a5b8;
+    --inline-code-background-color: #1a1225;
+    --code-block-border-color: rgba(212, 165, 227, 0.3);
+    --card-separator-color: rgba(212, 165, 227, 0.2);
+    --blockquote-background-color: #271a34;
+    --code-background-color: #1a1225;
+    --code-text-color: #e8d5f0;
+    --hr-color: #b8a5f5;
+    --article-glass-gradient: linear-gradient(90deg, rgba(212, 165, 227, 0.12), rgba(245, 165, 184, 0.12), rgba(184, 165, 245, 0.12));
+    --shadow-l1: 0 0 20px rgba(212, 165, 227, 0.3);
+    --shadow-l2: 0 0 28px rgba(245, 165, 184, 0.4);
+    --theme-body-font: "Trebuchet MS", "Segoe UI", "Microsoft YaHei", sans-serif;
+    --theme-heading-font: "Trebuchet MS", "Segoe UI", "Microsoft YaHei", sans-serif;
+    --card-radius: 16px;
+    --control-radius: 12px;
+    --card-border-width: 1px;
+}
+
+/* ---------- 哥特式风 ---------- */
+:root[data-theme="gothic"] {
+    --theme-transition: 400ms ease-out;
+    --body-background: #2d1b4e;
+    --body-text-color: #e9e1f5;
+    --accent-color: #c9a227;
+    --accent-color-rgb: 201, 162, 39;
+    --accent-color-darker: #a58220;
+    --accent-color-text: #2d1b4e;
+    --article-heading-color: #c9a227;
+    --article-toc-active-background: #4a2d6e;
+    --category-badge-background: #8b1a1a;
+    --category-badge-text: #c9a227;
+    --tag-badge-background: rgba(201, 162, 39, 0.12);
+    --tag-badge-text: #c9a227;
+    --tag-badge-hover-background: #c9a227;
+    --tag-badge-hover-text: #2d1b4e;
+    --card-background: #4a2d6e;
+    --card-background-selected: #55357a;
+    --card-border: rgba(201, 162, 39, 0.4);
+    --card-text-color-main: #e9e1f5;
+    --card-text-color-secondary: #cbb8e0;
+    --card-text-color-tertiary: #c9a227;
+    --inline-code-text-color: #c9a227;
+    --inline-code-background-color: #3a2359;
+    --code-block-border-color: rgba(201, 162, 39, 0.4);
+    --card-separator-color: rgba(201, 162, 39, 0.3);
+    --blockquote-background-color: #3a2359;
+    --code-background-color: #1f1238;
+    --code-text-color: #e9e1f5;
+    --hr-color: #c9a227;
+    --article-glass-gradient: none;
+    --shadow-l1: inset 0 0 0 1px rgba(201, 162, 39, 0.4);
+    --shadow-l2: inset 0 0 0 2px rgba(201, 162, 39, 0.6), 0 0 15px rgba(201, 162, 39, 0.2);
+    --theme-body-font: "EB Garamond", Georgia, "Songti SC", serif;
+    --theme-heading-font: "Cinzel", "EB Garamond", Georgia, serif;
+    --card-radius: 0px;
+    --control-radius: 0px;
+    --card-border-width: 1px;
+}
+
+/* ---------- 通用适配：字体 / 圆角 / 边框 / 玻璃卡 ---------- */
+:root:is(
+    [data-theme="constructivism"],
+    [data-theme="soft-brutalism"],
+    [data-theme="watercolor"],
+    [data-theme="art-nouveau"],
+    [data-theme="islamic-geometry"],
+    [data-theme="magic-circle"],
+    [data-theme="art-deco"],
+    [data-theme="pastel-gothic"],
+    [data-theme="gothic"]
+) {
+    body,
+    body * {
+        font-family: var(--theme-body-font);
+    }
+
+    .article-content code,
+    .article-content pre,
+    .article-content pre *,
+    .copyCodeButton,
+    kbd,
+    samp {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .site-nav-brand,
+    .article-header-card > h1 {
+        font-family: var(--theme-heading-font);
+    }
+
+    .site-nav,
+    .article-header-card,
+    .article-toc,
+    .article-list.-grid article,
+    .taxonomy-card-grid .taxonomy-card,
+    .card,
+    .search-page input,
+    .search-page #search-results li {
+        border-width: var(--card-border-width, 1px);
+        border-style: solid;
+        border-color: var(--card-border);
+    }
+
+    .site-nav {
+        border-radius: 0 0 var(--card-radius) var(--card-radius);
+    }
+
+    .article-header-card,
+    .article-toc,
+    .article-list.-grid article,
+    .taxonomy-card-grid .taxonomy-card,
+    .card,
+    .search-page #search-results li {
+        border-radius: var(--card-radius);
+        box-shadow: var(--shadow-l1);
+    }
+
+    .site-nav-links a,
+    .site-nav-tool,
+    .article-categories a,
+    .article-tags a,
+    .article-meta-item,
+    .article-card-read-more,
+    .tag-pill,
+    .search-page input,
+    button:not(.copyCodeButton),
+    input,
+    textarea,
+    select {
+        border-radius: var(--control-radius);
+    }
+
+    .article-list.-grid article:hover,
+    .taxonomy-card-grid .taxonomy-card:hover {
+        box-shadow: var(--shadow-l2);
+    }
+
+    .single-article > header > .article-header-card {
+        background-color: var(--card-background);
+        background-image: var(--article-glass-gradient);
+    }
+
+    a {
+        color: var(--accent-color);
+    }
+
+    .article-tags a:hover {
+        color: var(--tag-badge-hover-text);
+    }
+
+    .article-content blockquote {
+        border-left-color: var(--accent-color);
+    }
+
+    hr {
+        --hr-line-offset: 40%;
+    }
+}
+
+/* 装饰艺术 / 哥特：标题宽字距，强化纪念碑感 */
+:root:is([data-theme="art-deco"], [data-theme="gothic"]) h1,
+:root:is([data-theme="art-deco"], [data-theme="gothic"]) h2,
+:root:is([data-theme="art-deco"], [data-theme="gothic"]) h3,
+:root:is([data-theme="art-deco"], [data-theme="gothic"]) .site-nav-brand {
+    letter-spacing: 0.1em;
+}
+
+/* 哥特：镶金内框 */
+:root[data-theme="gothic"] .article-header-card,
+:root[data-theme="gothic"] .article-toc {
+    box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.4);
+}
+
+/* 构成主义：斜切标题 */
+:root[data-theme="constructivism"] .article-header-card > h1 {
+    transform: rotate(-2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root:is(
+        [data-theme="constructivism"],
+        [data-theme="soft-brutalism"],
+        [data-theme="watercolor"],
+        [data-theme="art-nouveau"],
+        [data-theme="islamic-geometry"],
+        [data-theme="magic-circle"],
+        [data-theme="art-deco"],
+        [data-theme="pastel-gothic"],
+        [data-theme="gothic"]
+    ) *,
+    :root:is(
+        [data-theme="constructivism"],
+        [data-theme="soft-brutalism"],
+        [data-theme="watercolor"],
+        [data-theme="art-nouveau"],
+        [data-theme="islamic-geometry"],
+        [data-theme="magic-circle"],
+        [data-theme="art-deco"],
+        [data-theme="pastel-gothic"],
+        [data-theme="gothic"]
+    ) *::before,
+    :root:is(
+        [data-theme="constructivism"],
+        [data-theme="soft-brutalism"],
+        [data-theme="watercolor"],
+        [data-theme="art-nouveau"],
+        [data-theme="islamic-geometry"],
+        [data-theme="magic-circle"],
+        [data-theme="art-deco"],
+        [data-theme="pastel-gothic"],
+        [data-theme="gothic"]
+    ) *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

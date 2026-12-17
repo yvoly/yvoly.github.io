@@ -30,13 +30,26 @@ const currentYear = new Date().getFullYear();
     <link rel="stylesheet" href="/css/custom.css" />
     <script is:inline>
       (() => {
+        const themes = [
+          { id: "simple", scheme: "light", name: "简洁" },
+          { id: "constructivism", scheme: "light", name: "构成主义" },
+          { id: "soft-brutalism", scheme: "light", name: "柔和野兽派" },
+          { id: "watercolor", scheme: "light", name: "水彩艺术风" },
+          { id: "art-nouveau", scheme: "light", name: "新艺术运动风" },
+          { id: "islamic-geometry", scheme: "light", name: "伊斯兰几何" },
+          { id: "magic-circle", scheme: "dark", name: "魔法阵风" },
+          { id: "art-deco", scheme: "dark", name: "装饰艺术风格" },
+          { id: "academia", scheme: "dark", name: "暗黑学院风" },
+          { id: "pastel-gothic", scheme: "dark", name: "粉彩哥特" },
+          { id: "gothic", scheme: "dark", name: "哥特式风" },
+        ];
+        window.SITE_THEMES = themes;
         const root = document.documentElement;
-        const savedTheme = localStorage.getItem("prefers-site-theme");
-        const savedScheme = localStorage.getItem("prefers-color-scheme");
-        const theme = savedTheme === "academia" ? "academia" : "simple";
-        const scheme = savedScheme === "dark" ? "dark" : "light";
-        root.dataset.theme = theme;
-        root.dataset.scheme = scheme;
+        const savedId = localStorage.getItem("prefers-site-theme");
+        const match = themes.find((theme) => theme.id === savedId);
+        const active = match || themes[0];
+        root.dataset.theme = active.id;
+        root.dataset.scheme = active.scheme;
       })();
     </script>
   </head>
@@ -88,21 +101,26 @@ const currentYear = new Date().getFullYear();
     <script is:inline>
       (() => {
         const root = document.documentElement;
-        const themes = [
+        const themes = window.SITE_THEMES || [
           { id: "simple", scheme: "light", name: "简洁" },
           { id: "academia", scheme: "dark", name: "暗黑学院风" },
         ];
         const toggle = document.querySelector(".theme-toggle");
         if (toggle) {
+          const activeIndex = () => {
+            const index = themes.findIndex((theme) => theme.id === root.dataset.theme);
+            return index === -1 ? 0 : index;
+          };
           const updateLabel = () => {
-            const current = themes.findIndex((theme) => theme.id === root.dataset.theme);
-            const next = themes[(current + 1) % themes.length];
-            toggle.setAttribute("aria-label", `切换主题：当前${themes[current].name}，下一主题${next.name}`);
+            const current = themes[activeIndex()];
+            const next = themes[(activeIndex() + 1) % themes.length];
+            toggle.setAttribute("aria-label", `切换主题：当前${current.name}，下一主题${next.name}`);
+            toggle.title = `当前主题：${current.name}（点击切换为${next.name}）`;
           };
           updateLabel();
           toggle.addEventListener("click", () => {
-            const index = themes.findIndex((theme) => theme.id === root.dataset.theme);
-            const next = themes[(index + 1) % themes.length];
+            const index = (activeIndex() + 1) % themes.length;
+            const next = themes[index];
             root.dataset.theme = next.id;
             root.dataset.scheme = next.scheme;
             localStorage.setItem("prefers-site-theme", next.id);

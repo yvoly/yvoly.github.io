@@ -131,6 +131,7 @@ const path = getPostPath(post);
         const distance = Math.max(article.offsetHeight - window.innerHeight, 1);
         const progress = Math.min(Math.max(-rect.top / distance, 0), 1);
         progressRing.style.strokeDashoffset = `${circumference * (1 - progress)}`;
+        progressButton.style.setProperty("--reading-progress", progress.toFixed(4));
         progressButton.classList.toggle("is-visible", window.scrollY > 240);
         progressButton.setAttribute("aria-label", `回到顶部，阅读进度 ${Math.round(progress * 100)}%`);
       };

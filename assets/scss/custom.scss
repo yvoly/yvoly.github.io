@@ -148,7 +148,7 @@ h6 {
         --body-background: #101214;
         --body-text-color: #c9d1d9;
         --category-badge-background: #00804a;
-        --category-badge-text: #d1fae5;
+        --category-badge-text: #ecfdf5;
         --tag-badge-background: #d1fae5;
         --tag-badge-text: #064e3b;
         --tag-badge-hover-background: #a7f3d0;
@@ -1189,11 +1189,11 @@ body > main:has(> .single-article) {
     --article-heading-color: #5a3e3e;
     --article-toc-active-background: #f3e7e3;
     --category-badge-background: #d4a0a0;
-    --category-badge-text: #5a3e3e;
+    --category-badge-text: #402828;
     --tag-badge-background: rgba(212, 160, 160, 0.16);
-    --tag-badge-text: #5a3e3e;
+    --tag-badge-text: #402828;
     --tag-badge-hover-background: rgba(212, 160, 160, 0.32);
-    --tag-badge-hover-text: #5a3e3e;
+    --tag-badge-hover-text: #402828;
     --card-background: #fffdfb;
     --card-background-selected: #f7f0ea;
     --card-border: rgba(212, 160, 160, 0.18);
@@ -1435,9 +1435,9 @@ body > main:has(> .single-article) {
     --article-heading-color: #c9a227;
     --article-toc-active-background: #4a2d6e;
     --category-badge-background: #8b1a1a;
-    --category-badge-text: #c9a227;
+    --category-badge-text: #f0d78a;
     --tag-badge-background: rgba(201, 162, 39, 0.12);
-    --tag-badge-text: #c9a227;
+    --tag-badge-text: #f0d78a;
     --tag-badge-hover-background: #c9a227;
     --tag-badge-hover-text: #2d1b4e;
     --card-background: #4a2d6e;
@@ -1552,6 +1552,15 @@ body > main:has(> .single-article) {
         color: var(--accent-color);
     }
 
+    /* 分类/标签徽章必须使用各自的文字色，避免被上面的强调色链接规则覆盖 */
+    .article-categories a {
+        color: var(--category-badge-text);
+    }
+
+    .article-tags a {
+        color: var(--tag-badge-text);
+    }
+
     .article-tags a:hover {
         color: var(--tag-badge-hover-text);
     }
@@ -1619,5 +1628,64 @@ body > main:has(> .single-article) {
         [data-theme="gothic"]
     ) *::after {
         transition-duration: 0.01ms !important;
+    }
+}
+
+/* 直线/几何风格主题：重绘回到顶部悬浮按钮
+   —— 取消圆形进度环与圆润箭头，改为直角方框 + 底部直线进度 + 几何箭头 */
+:root:is(
+    [data-theme="constructivism"],
+    [data-theme="soft-brutalism"],
+    [data-theme="art-deco"],
+    [data-theme="gothic"]
+) .article-reading-progress {
+    border-radius: 0;
+    border: 2px solid var(--accent-color);
+    background: var(--card-background);
+
+    /* 隐藏原圆形进度环与圆润箭头 */
+    .article-reading-progress-ring,
+    .article-reading-progress-arrow {
+        display: none;
+    }
+
+    /* 底部直线进度条：宽度随阅读进度推进 */
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: calc(var(--reading-progress, 0) * 100%);
+        background: var(--accent-color);
+        transition: width 0.1s linear;
+    }
+
+    /* 几何直角箭头：两条硬朗直边构成的向上尖角 */
+    &::before {
+        content: "";
+        position: absolute;
+        top: 47%;
+        left: 50%;
+        width: 11px;
+        height: 11px;
+        border-left: 2px solid var(--accent-color);
+        border-top: 2px solid var(--accent-color);
+        transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &.is-visible:hover {
+        border-radius: 0;
+        background: var(--card-background-selected);
+        transform: translateY(-2px);
+    }
+
+    &.is-visible:active {
+        border-radius: 0;
+        transform: translateY(1px) scale(1);
+    }
+
+    &:focus-visible {
+        border-radius: 0;
     }
 }

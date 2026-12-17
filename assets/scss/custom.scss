@@ -115,8 +115,8 @@ h6 {
     --article-heading-color: #047857;
     --article-toc-active-background: #d1fae5;
     --accent-color-text: #FFF;
-    --category-badge-background: #00804a;
-    --category-badge-text: #ecfdf5;
+    --category-badge-background: #00663d;
+    --category-badge-text: #f0fdf7;
     --tag-badge-background: #e8f4ef;
     --tag-badge-text: #14532d;
     --tag-badge-hover-background: #d5e9df;
@@ -1075,10 +1075,15 @@ body > main:has(> .single-article) {
     }
 }
 
+/* 回到顶部按钮：四角与四周保持透明，去掉外溢阴影，确保按钮呈干净的圆形。 */
+.article-reading-progress,
+.article-reading-progress.is-visible:hover {
+    box-shadow: none;
+}
+
 :root[data-theme="academia"] .article-reading-progress,
 :root[data-theme="academia"] .article-reading-progress.is-visible:hover {
     background: transparent;
-    box-shadow: none;
 }
 
 @media (max-width: 600px) {
@@ -1107,7 +1112,7 @@ body > main:has(> .single-article) {
     --article-heading-color: #cc0000;
     --article-toc-active-background: #f6d9d9;
     --category-badge-background: #cc0000;
-    --category-badge-text: #f2e8d5;
+    --category-badge-text: #ffffff;
     --tag-badge-background: #ebdfc6;
     --tag-badge-text: #1a1a1a;
     --tag-badge-hover-background: #cc0000;
@@ -1631,61 +1636,17 @@ body > main:has(> .single-article) {
     }
 }
 
-/* 直线/几何风格主题：重绘回到顶部悬浮按钮
-   —— 取消圆形进度环与圆润箭头，改为直角方框 + 底部直线进度 + 几何箭头 */
-:root:is(
-    [data-theme="constructivism"],
-    [data-theme="soft-brutalism"],
-    [data-theme="art-deco"],
-    [data-theme="gothic"]
-) .article-reading-progress {
-    border-radius: 0;
-    border: 2px solid var(--accent-color);
-    background: var(--card-background);
+/* 回到顶部按钮在所有主题下统一为圆形：直线/几何主题不再改回直角方框。
+   高特异性覆盖 academia 的 button{border-radius:2px} 规则，确保四角透明、视觉为圆形。 */
+:root button.article-reading-progress.article-reading-progress,
+:root button.article-reading-progress.article-reading-progress.is-visible:hover,
+:root button.article-reading-progress.article-reading-progress.is-visible:active,
+:root button.article-reading-progress.article-reading-progress:focus-visible {
+    border-radius: 50%;
+}
 
-    /* 隐藏原圆形进度环与圆润箭头 */
-    .article-reading-progress-ring,
-    .article-reading-progress-arrow {
-        display: none;
-    }
-
-    /* 底部直线进度条：宽度随阅读进度推进 */
-    &::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        height: 3px;
-        width: calc(var(--reading-progress, 0) * 100%);
-        background: var(--accent-color);
-        transition: width 0.1s linear;
-    }
-
-    /* 几何直角箭头：两条硬朗直边构成的向上尖角 */
-    &::before {
-        content: "";
-        position: absolute;
-        top: 47%;
-        left: 50%;
-        width: 11px;
-        height: 11px;
-        border-left: 2px solid var(--accent-color);
-        border-top: 2px solid var(--accent-color);
-        transform: translate(-50%, -50%) rotate(45deg);
-    }
-
-    &.is-visible:hover {
-        border-radius: 0;
-        background: var(--card-background-selected);
-        transform: translateY(-2px);
-    }
-
-    &.is-visible:active {
-        border-radius: 0;
-        transform: translateY(1px) scale(1);
-    }
-
-    &:focus-visible {
-        border-radius: 0;
-    }
+/* 统一所有主题切换速度为快速一致值（原先各主题 100~800ms 不等）。
+   :root[data-theme] 与各主题块特异性相同，置于末尾即可覆盖。 */
+:root[data-theme] {
+    --theme-transition: 150ms ease;
 }

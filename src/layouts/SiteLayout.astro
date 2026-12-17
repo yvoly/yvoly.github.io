@@ -76,7 +76,7 @@ const currentYear = new Date().getFullYear();
               <path d="m20 20-4-4"></path>
             </svg>
           </a>
-          <button class="site-nav-tool theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+          <button class="site-nav-tool theme-toggle" type="button" aria-label="切换主题">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a9 9 0 1 0 9 9c-1.1 0-2-.9-2-2v-1.2a2 2 0 0 0-3.3-1.5A2 2 0 0 1 12 5.8V3Z"></path>
               <circle cx="7.5" cy="11" r="1"></circle>
@@ -117,7 +117,6 @@ const currentYear = new Date().getFullYear();
             const current = themes[activeIndex()];
             const next = themes[(activeIndex() + 1) % themes.length];
             toggle.setAttribute("aria-label", `切换主题：当前${current.name}，下一主题${next.name}`);
-            toggle.title = `当前主题：${current.name}，点击切换为${next.name}`;
             if (tip) tip.textContent = `当前主题：${current.name}`;
           };
           updateLabel();

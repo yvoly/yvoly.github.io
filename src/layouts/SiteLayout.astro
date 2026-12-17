@@ -83,6 +83,7 @@ const currentYear = new Date().getFullYear();
               <circle cx="10" cy="7.5" r="1"></circle>
               <circle cx="6.8" cy="15" r="1"></circle>
             </svg>
+            <span class="theme-toggle-tip" aria-hidden="true"></span>
           </button>
         </div>
       </nav>
@@ -107,6 +108,7 @@ const currentYear = new Date().getFullYear();
         ];
         const toggle = document.querySelector(".theme-toggle");
         if (toggle) {
+          const tip = toggle.querySelector(".theme-toggle-tip");
           const activeIndex = () => {
             const index = themes.findIndex((theme) => theme.id === root.dataset.theme);
             return index === -1 ? 0 : index;
@@ -115,7 +117,8 @@ const currentYear = new Date().getFullYear();
             const current = themes[activeIndex()];
             const next = themes[(activeIndex() + 1) % themes.length];
             toggle.setAttribute("aria-label", `切换主题：当前${current.name}，下一主题${next.name}`);
-            toggle.title = `当前主题：${current.name}（点击切换为${next.name}）`;
+            toggle.title = `当前主题：${current.name}，点击切换为${next.name}`;
+            if (tip) tip.textContent = `当前主题：${current.name}`;
           };
           updateLabel();
           toggle.addEventListener("click", () => {

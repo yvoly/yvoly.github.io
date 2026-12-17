@@ -325,6 +325,39 @@ h6 {
     outline-color: #d6bd8a;
 }
 
+/* 主题切换按钮：悬停即时显示当前主题名称 */
+.theme-toggle {
+    position: relative;
+}
+
+.theme-toggle-tip {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 40;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--card-separator-color);
+    border-radius: var(--card-border-radius, 8px);
+    background: var(--card-background);
+    color: var(--card-text-color-main);
+    box-shadow: var(--shadow-l1);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    pointer-events: none;
+}
+
+.theme-toggle:hover .theme-toggle-tip,
+.theme-toggle:focus-visible .theme-toggle-tip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
 :root[data-theme="academia"] .article-header-card,
 :root[data-theme="academia"] .article-toc,
 :root[data-theme="academia"] .article-list.-grid article,

@@ -14,9 +14,9 @@ export function getPostPath(post: Awaited<ReturnType<typeof getPublishedPosts>>[
   return `/post/${getPostSlug(post)}/`;
 }
 
-/** 碎碎念短文：按分类或所在目录识别，避免个别文章 categories 留空时漏判。 */
+/** 碎碎念短文：以 categories 为准（glob loader 的 id 会被 frontmatter 的 slug 覆盖，不能按目录判断）。 */
 export function isMurmurPost(post: Awaited<ReturnType<typeof getPublishedPosts>>[number]) {
-  return post.data.categories.includes("碎碎念") || post.id.split("/")[0] === "碎碎念";
+  return post.data.categories.includes("碎碎念");
 }
 
 /** 标题统一取值：无 title（或为空白）时返回空串，调用方不应把它渲染成标题。 */

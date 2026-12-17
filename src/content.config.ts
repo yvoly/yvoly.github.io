@@ -17,7 +17,9 @@ const posts = defineCollection({
     base: "./content/post",
   }),
   schema: z.object({
-    title: z.coerce.string(),
+    // 碎碎念类短文不写 title；YAML 的 `title:` 会被解析为 null，
+    // 需先归一为空串，避免 z.coerce.string() 把 null 变成字符串 "null"。
+    title: z.preprocess((value) => (value == null ? "" : value), z.coerce.string()).default(""),
     slug: z.string().nullable().optional(),
     description: z.string().nullable().optional(),
     date: dateValue,

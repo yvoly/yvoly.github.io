@@ -14,6 +14,22 @@ export function getPostPath(post: Awaited<ReturnType<typeof getPublishedPosts>>[
   return `/post/${getPostSlug(post)}/`;
 }
 
+/** 碎碎念短文：按分类或所在目录识别，避免个别文章 categories 留空时漏判。 */
+export function isMurmurPost(post: Awaited<ReturnType<typeof getPublishedPosts>>[number]) {
+  return post.data.categories.includes("碎碎念") || post.id.split("/")[0] === "碎碎念";
+}
+
+/** 标题统一取值：无 title（或为空白）时返回空串，调用方不应把它渲染成标题。 */
+export function getPostTitle(post: Awaited<ReturnType<typeof getPublishedPosts>>[number]) {
+  return (post.data.title || "").trim();
+}
+
+/** 无标题文章的替代显示文本：取正文首句摘要，截断以避免列表过长。 */
+export function getPostFallbackLabel(post: Awaited<ReturnType<typeof getPublishedPosts>>[number], limit = 24) {
+  const text = getPlainText(post.body);
+  return text.length > limit ? `${text.slice(0, limit)}…` : text;
+}
+
 export function getWordCount(text: string) {
   return (text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]|[\p{L}\p{N}]+/gu) || []).length;
 }

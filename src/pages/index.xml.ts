@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getPlainText, getPostPath, getPublishedPosts } from "../lib/posts";
+import { getPlainText, getPostFallbackLabel, getPostPath, getPostTitle, getPublishedPosts } from "../lib/posts";
 
 const site = "https://yvoly.github.io";
 const xmlEscape = (value: string) =>
@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
   const posts = await getPublishedPosts();
   const items = posts.map((post) => `
     <item>
-      <title>${xmlEscape(post.data.title)}</title>
+      <title>${xmlEscape(getPostTitle(post) || getPostFallbackLabel(post, 18))}</title>
       <link>${site}${getPostPath(post)}</link>
       <guid>${site}${getPostPath(post)}</guid>
       <pubDate>${post.data.date!.toUTCString()}</pubDate>

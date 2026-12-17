@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { getPostPath, getPublishedPosts } from "../../lib/posts";
+import { getPostFallbackLabel, getPostPath, getPostTitle, getPublishedPosts } from "../../lib/posts";
 
 const posts = await getPublishedPosts();
 const years = new Map();
@@ -22,7 +22,7 @@ for (const post of posts) {
               <time datetime={post.data.date!.toISOString().slice(0, 10)}>
                 {post.data.date!.toISOString().slice(0, 10)}
               </time>
-              <a href={getPostPath(post)}>{post.data.title}</a>
+              <a href={getPostPath(post)}>{getPostTitle(post) || getPostFallbackLabel(post)}</a>
             </li>
           ))}
         </ol>

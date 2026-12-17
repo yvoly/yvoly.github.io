@@ -1,5 +1,4 @@
 ---
-title: Ubuntu
 slug: d5efe3cd52e94d1c8ac1a16dc9289e88
 description:
 date: 2026-12-08

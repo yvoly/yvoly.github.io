@@ -1650,3 +1650,12 @@ body > main:has(> .single-article) {
 :root[data-theme] {
     --theme-transition: 150ms ease;
 }
+
+/* 伊斯兰几何：显式清除按钮四周残留（边框、阴影），保留圆形实底与进度环，
+   确保切换后四角完全透明、视觉为干净圆形。 */
+:root[data-theme="islamic-geometry"] .article-reading-progress,
+:root[data-theme="islamic-geometry"] .article-reading-progress.is-visible:hover {
+    border: 0;
+    box-shadow: none;
+}
+

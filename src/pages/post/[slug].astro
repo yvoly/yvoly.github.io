@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import Comments from "../../components/Comments.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { getPostPath, getPostSlug, getPublishedPosts, getWordCount, termPath } from "../../lib/posts";
+import { getPostPath, getPostSlug, getPostTitle, getPublishedPosts, getWordCount, isMurmurPost, termPath } from "../../lib/posts";
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -14,7 +14,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-const isMurmur = post.data.categories.includes("碎碎念");
+const isMurmur = isMurmurPost(post);
+const title = getPostTitle(post);
 
 // 复现正文标题的 CSS counter 编号规则（h2~h6 对应 5 级），确保 TOC 与正文序号一致。
 const sectionCounters = [0, 0, 0, 0, 0];
@@ -32,11 +33,11 @@ const toc = headings
 const path = getPostPath(post);
 ---
 
-<SiteLayout title={post.data.title} description={post.data.description || undefined}>
+<SiteLayout title={title} description={post.data.description || undefined}>
   <article class="single-article">
     <header>
       <div class="article-header-card" data-gradient-seed={path}>
-        {!isMurmur && <h1>{post.data.title}</h1>}
+        {!isMurmur && title && <h1>{title}</h1>}
         <div class="article-taxonomies">
           <div class="article-categories">
             {post.data.categories.map((category) => (

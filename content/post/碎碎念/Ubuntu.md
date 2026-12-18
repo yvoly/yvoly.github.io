@@ -9,11 +9,6 @@ tags:
   - Ubuntu
   - Linux
 image:
-math:
-license:
-comments: true
 draft: false
-build:
-  list: always
 ---
 也是成功安装上Ubuntu了。

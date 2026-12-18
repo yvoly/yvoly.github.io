@@ -9,7 +9,7 @@ categories:
 tags:
   - ai
 comments: true
-draft: true
+draft: false
 ---
 有时甚至会感觉不太真实。
 在跨越了将近三个月的漫长暑假过后，我开始对电脑有所了解。不过很多东西我不用电脑也可以了解，于是最新奇的还是那些层出不穷，我还完全未知的ai了。

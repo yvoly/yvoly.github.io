@@ -236,6 +236,36 @@ const currentYear = new Date().getFullYear();
         updateSummaries();
         document.fonts?.ready.then(updateSummaries);
         window.addEventListener("resize", updateSummaries, { passive: true });
+
+        const masonryList = document.querySelector(".article-list.homepage-masonry");
+        if (masonryList) {
+          const rowUnit = 8;
+          const cardGap = 16;
+          let layoutFrame = 0;
+          const layoutMasonry = () => {
+            const cards = Array.from(masonryList.children);
+            cards.forEach((card) => { card.style.gridRowEnd = "auto"; });
+            cards.forEach((card) => {
+              const height = card.getBoundingClientRect().height;
+              card.style.gridRowEnd = `span ${Math.max(1, Math.ceil((height + cardGap) / rowUnit))}`;
+            });
+          };
+          const scheduleMasonry = () => {
+            if (layoutFrame) return;
+            layoutFrame = requestAnimationFrame(() => {
+              layoutFrame = 0;
+              layoutMasonry();
+            });
+          };
+          layoutMasonry();
+          document.fonts?.ready.then(scheduleMasonry);
+          window.addEventListener("load", scheduleMasonry);
+          window.addEventListener("resize", scheduleMasonry, { passive: true });
+          if (typeof ResizeObserver !== "undefined") {
+            const observer = new ResizeObserver(scheduleMasonry);
+            Array.from(masonryList.children).forEach((card) => observer.observe(card));
+          }
+        }
       })();
     </script>
   </body>

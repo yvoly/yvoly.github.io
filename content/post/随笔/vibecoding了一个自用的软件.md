@@ -1,5 +1,5 @@
 ---
-title: ""
+title: "vibecoding了一个自用的软件"
 slug: "c3e96012-f611-4970-a2f8-5fcdfeec3127"
 description: "最近一直在用ai写我的自用软件，包括月经记录，书摘，花体字转换小工具。"
 date: 2026-12-28

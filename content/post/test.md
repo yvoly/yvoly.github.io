@@ -1,6 +1,6 @@
 ---
 title: test
-slug: test
+slug: 266d7904-cbd2-4625-bce0-1877ea9d182e
 description: Markdown语法支持测试
 date: 2026-12-05
 lastmod:

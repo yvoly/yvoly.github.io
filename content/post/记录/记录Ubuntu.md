@@ -1,6 +1,6 @@
 ---
 title: Ubuntu
-slug: 733273334d0945bcb340c49f7611b50f
+slug: 73327333-4d09-45bc-b340-c49f7611b50f
 description:
 date: 2026-12-08
 lastmod:

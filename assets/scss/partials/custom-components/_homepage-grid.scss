@@ -292,20 +292,32 @@ article > header > .article-meta {
     }
 }
 
+/* 首页按行排列：DOM 顺序即视觉顺序，最新文章在第一行最上方，按时间逐行向下 */
 .article-list.homepage-masonry.-grid {
-    display: block;
-    columns: 1;
-    column-fill: balance;
-    column-gap: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 0;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
 
     article {
         position: relative;
-        display: inline-flex;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
         width: 100%;
         height: auto;
-        margin: 0 0 12px;
-        break-inside: avoid;
-        vertical-align: top;
+        margin: 0;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-l2, 0 8px 24px rgba(0, 0, 0, 0.12));
+        }
     }
 
     .article-card-overlay-link {
@@ -317,39 +329,6 @@ article > header > .article-meta {
         &:focus-visible {
             outline: 3px solid var(--accent-color);
             outline-offset: 3px;
-        }
-    }
-
-    @media (min-width: 768px) {
-        columns: 2;
-
-        article {
-            margin-bottom: 18px;
-        }
-    }
-}
-
-/* JS 分列后的瀑布流：各列独立堆叠，不强制底部对齐 */
-.article-list.homepage-masonry.-grid.is-split {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
-    columns: auto;
-
-    > .masonry-column {
-        flex: 1 1 0;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-
-        > article {
-            display: flex;
-            width: 100%;
-            height: auto;
-            margin: 0;
-            break-inside: auto;
-            vertical-align: baseline;
         }
     }
 }

@@ -9,8 +9,8 @@ categories:
 tags:
   - "Minecraft"
 image: ""
-comments: true
 draft: false
+comments: true
 
 
 ---

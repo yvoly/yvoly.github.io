@@ -1,16 +1,18 @@
 ---
-slug: c3e96012-f611-4970-a2f8-5fcdfeec3127
-description: 最近一直在用ai写我的自用软件，包括月经记录，书摘，花体字转换小工具。
+title: ""
+slug: "c3e96012-f611-4970-a2f8-5fcdfeec3127"
+description: "最近一直在用ai写我的自用软件，包括月经记录，书摘，花体字转换小工具。"
 date: 2026-12-28
-lastmod:
+lastmod: 
 categories:
-  - 随笔
+  - "随笔"
 tags:
-  - workbuddy
-  - vibecoding
-  - ai
-image:
+  - "workbuddy"
+  - "vibecoding"
+  - "ai"
+image: ""
 draft: false
+
 ---
 最近一直在用ai写我的自用软件，包括月经记录，书摘，花体字转换小工具。
 ## 月经记录软件

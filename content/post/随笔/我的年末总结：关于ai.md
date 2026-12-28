@@ -1,15 +1,18 @@
 ---
-title: 我的年末总结：关于ai
-slug: c1a02432-325e-4c73-8cc8-02dd09e12be8
-description: 这一年（或者说是最近几个月），我用ai做了什么？
+title: "我的年末总结：关于ai"
+slug: "c1a02432-325e-4c73-8cc8-02dd09e12be8"
+description: "这一年（或者说是最近几个月），我用ai做了什么？"
 date: 2026-12-18
-lastmod:
+lastmod: 
 categories:
-  - 随笔
+  - "随笔"
 tags:
-  - ai
+  - "ai"
+image: ""
 comments: true
 draft: false
+
+
 ---
 有时甚至会感觉不太真实。
 

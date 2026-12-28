@@ -1,18 +1,17 @@
 ---
 title: ""
 slug: ""
-description: 
+description: ""
 date: 
 lastmod: 
-categories: 
-  - 
-tags:
-  - 
-image: 
+categories: []
+tags: []
+image: ""
 math: 
 license: 
 comments: true
 draft: true
 build:
   list: always
+
 ---

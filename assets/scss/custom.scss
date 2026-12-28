@@ -78,7 +78,7 @@
 .article-content del[role="button"],
 .article-card-summary-content del[role="button"] {
     border-radius: 0.15em;
-    background: #111;
+    background: var(--spoiler-mask-background, #111);
     color: transparent;
     cursor: pointer;
     text-decoration: none;
@@ -108,6 +108,8 @@ h6 {
 
 :root {
     --theme-transition: 800ms ease-in-out;
+    /* 简洁主题（默认）：遮罩条唯一写死黑色；其余主题按内容背景明暗各自覆盖 */
+    --spoiler-mask-background: #111;
     --body-background: #f8f7f2;
     --accent-color: #059669;
     --accent-color-rgb: 5, 150, 105;
@@ -181,6 +183,7 @@ h6 {
 
 :root[data-theme="academia"] {
     --body-background: #3d2b1f;
+    --spoiler-mask-background: #3d2b1f;
     --body-text-color: #f5f0e1;
     --accent-color: #8b7355;
     --accent-color-rgb: 139, 115, 85;
@@ -1104,6 +1107,7 @@ body > main:has(> .single-article) {
 :root[data-theme="constructivism"] {
     --theme-transition: 100ms linear;
     --body-background: #f2e8d5;
+    --spoiler-mask-background: #8c0000;
     --body-text-color: #1a1a1a;
     --accent-color: #cc0000;
     --accent-color-rgb: 204, 0, 0;
@@ -1145,6 +1149,7 @@ body > main:has(> .single-article) {
 :root[data-theme="soft-brutalism"] {
     --theme-transition: 150ms ease-out;
     --body-background: #f5f5f5;
+    --spoiler-mask-background: #9d174d;
     --body-text-color: #1a1a1a;
     --accent-color: #db2777;
     --accent-color-rgb: 219, 39, 119;
@@ -1186,6 +1191,7 @@ body > main:has(> .single-article) {
 :root[data-theme="watercolor"] {
     --theme-transition: 500ms ease-in-out;
     --body-background: #faf6f0;
+    --spoiler-mask-background: #5a3e3e;
     --body-text-color: #5a3e3e;
     --accent-color: #b07a7a;
     --accent-color-rgb: 176, 122, 122;
@@ -1227,6 +1233,7 @@ body > main:has(> .single-article) {
 :root[data-theme="art-nouveau"] {
     --theme-transition: 600ms ease-in-out;
     --body-background: #f5f0e1;
+    --spoiler-mask-background: #2d5016;
     --body-text-color: #2d5016;
     --accent-color: #2d5016;
     --accent-color-rgb: 45, 80, 22;
@@ -1268,6 +1275,7 @@ body > main:has(> .single-article) {
 :root[data-theme="islamic-geometry"] {
     --theme-transition: 400ms ease-in-out;
     --body-background: #f5ecd7;
+    --spoiler-mask-background: #1a3a5c;
     --body-text-color: #1a3a5c;
     --accent-color: #8b6f1f;
     --accent-color-rgb: 139, 111, 31;
@@ -1309,6 +1317,7 @@ body > main:has(> .single-article) {
 :root[data-theme="magic-circle"] {
     --theme-transition: 500ms linear;
     --body-background: #0a0920;
+    --spoiler-mask-background: #e2e8f0;
     --body-text-color: #e2e8f0;
     --accent-color: #fbbf24;
     --accent-color-rgb: 251, 191, 36;
@@ -1350,6 +1359,7 @@ body > main:has(> .single-article) {
 :root[data-theme="art-deco"] {
     --theme-transition: 250ms ease-out;
     --body-background: #1a1a2e;
+    --spoiler-mask-background: #f5f5dc;
     --body-text-color: #f5f5dc;
     --accent-color: #d4af37;
     --accent-color-rgb: 212, 175, 55;
@@ -1391,6 +1401,7 @@ body > main:has(> .single-article) {
 :root[data-theme="pastel-gothic"] {
     --theme-transition: 200ms ease-out;
     --body-background: #2d1b3d;
+    --spoiler-mask-background: #e6c6f0;
     --body-text-color: #d4a5e3;
     --accent-color: #d4a5e3;
     --accent-color-rgb: 212, 165, 227;
@@ -1432,6 +1443,7 @@ body > main:has(> .single-article) {
 :root[data-theme="gothic"] {
     --theme-transition: 400ms ease-out;
     --body-background: #2d1b4e;
+    --spoiler-mask-background: #e9e1f5;
     --body-text-color: #e9e1f5;
     --accent-color: #c9a227;
     --accent-color-rgb: 201, 162, 39;
@@ -1657,5 +1669,11 @@ body > main:has(> .single-article) {
 :root[data-theme="islamic-geometry"] .article-reading-progress.is-visible:hover {
     border: 0;
     box-shadow: none;
+}
+
+/* 删除线遮罩条配色边界：仅简洁主题固定黑色，其余主题按正文卡片背景明暗
+   在各自主题块中设置配套深色（浅底）或配套浅色（深底）。 */
+:root[data-theme="simple"] {
+    --spoiler-mask-background: #111;
 }
 
